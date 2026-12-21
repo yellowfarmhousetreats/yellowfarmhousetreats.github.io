@@ -10,10 +10,6 @@
  * openBoxBuilder(products, { onAdd, onCancel }) opens it as a dialog; onAdd gets the finished cart item.
  */
 
-// The sizes a box is built in. How many cookies each holds is the cookies' own "pieces" in the data; a size is
-// offered where every cookie of the tier is sold in it, holding the same count.
-const BOX_SIZE_NAMES = ["Half Dozen", "Dozen"];
-
 // The words for each tier; a tier the data adds later is shown by its own name.
 const TIER_WORDS = {
   simple: { label: "Simple Cookies", note: "Classic favorites" },
@@ -45,11 +41,16 @@ function boxTiers(products) {
     .sort((a, b) => a.from - b.from);
 }
 
-/** The box sizes every one of these cookies is sold in, with how many cookies each holds. */
+/**
+ * The box sizes of a tier, from the data: every size its cookies are all sold in, holding the same count (their own
+ * "pieces" in product_data.json), smallest first. A box is filled from one tier only, so the baker bakes just that
+ * tier's batches for it.
+ */
 function boxSizesFor(cookies) {
-  return BOX_SIZE_NAMES.map((size) => ({ size, count: piecesIn(cookies[0], size) })).filter(
-    (b) => b.count > 0 && cookies.every((c) => piecesIn(c, b.size) === b.count)
-  );
+  return Object.keys(cookies[0]?.pieces || {})
+    .map((size) => ({ size, count: piecesIn(cookies[0], size) }))
+    .filter((b) => b.count > 0 && cookies.every((c) => piecesIn(c, b.size) === b.count))
+    .sort((a, b) => a.count - b.count);
 }
 
 /** A product's photo, its path written the web's way. */
