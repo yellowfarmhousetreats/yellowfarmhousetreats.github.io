@@ -22,7 +22,7 @@
     />
     <!-- SnapWidget for Instagram -->
     <script src="https://snapwidget.com/js/snapwidget.js"></script>
-    <link rel="stylesheet" href="styles.min.css?v=1.0.0.615171" />
+    <link rel="stylesheet" href="styles.min.css?v=1.0.0.074544" />
   </head>
   <body>
     <div class="container">
@@ -462,7 +462,7 @@
     </div>
 
     <script src="scripts/data_normalizer.js?v=1.0.0.480441"></script>
-    <script src="cart.min.js?v=1.0.0.615171"></script>
+    <script src="cart.min.js?v=1.0.0.074544"></script>
 
     <!-- Navigation JavaScript -->
     <script>
@@ -524,7 +524,7 @@
         const city = document.getElementById("shippingCity");
         const state = document.getElementById("shippingState");
         const zip = document.getElementById("shippingZip");
-        const btn = document.getElementById("step2ShippingBtn");
+        const btn = document.getElementById("step2ShipBtn");
 
         if (!btn) return;
 
@@ -534,6 +534,13 @@
         const zipValid = zip && /^\d{5}(-\d{4})?$/.test(zip.value.trim());
 
         btn.disabled = !(addressValid && cityValid && stateValid && zipValid);
+      }
+
+      // Validate Step 2 for the fulfillment chosen: pickup or shipping
+      function validateStep2() {
+        const method = document.querySelector('input[name="fulfillment_method"]:checked')?.value;
+        if (method === "Pickup") validateStep2Pickup();
+        if (method === "Shipping") validateStep2Shipping();
       }
 
       // Validate Step 4 Payment selection

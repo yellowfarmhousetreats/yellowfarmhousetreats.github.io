@@ -439,6 +439,15 @@ function calculateShipping() {
   calculateTotals();
 }
 
+// ========== ITEM DEPOSITS ==========
+// The deposit owed on top of half the total: each item's own deposit (a pie's dish), once for every one ordered.
+function itemDeposits(items) {
+  return items.reduce(
+    (sum, item) => sum + (item.hasDeposit ? (item.depositAmount || 0) * (item.quantity || 1) : 0),
+    0
+  );
+}
+
 // ========== CALCULATE TOTALS ==========
 function calculateTotals() {
   const subtotalEl = document.getElementById("summarySubtotal");
@@ -472,10 +481,7 @@ function calculateTotals() {
 
   const total = subtotal + shippingCost;
   const baseDeposit = total * 0.5;
-  const additionalDeposit = cart.reduce(
-    (sum, item) => sum + (item.hasDeposit ? item.depositAmount : 0),
-    0
-  );
+  const additionalDeposit = itemDeposits(cart);
   const deposit = baseDeposit + additionalDeposit;
   const balance = total - deposit;
 
@@ -623,10 +629,7 @@ function buildTotalsSection() {
   }
   const total = subtotal + shippingCost;
   const baseDeposit = total * 0.5;
-  const additionalDeposit = cart.reduce(
-    (sum, item) => sum + (item.hasDeposit ? item.depositAmount : 0),
-    0
-  );
+  const additionalDeposit = itemDeposits(cart);
   const deposit = baseDeposit + additionalDeposit;
   const balance = total - deposit;
 
