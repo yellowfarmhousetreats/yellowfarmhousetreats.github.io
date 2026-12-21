@@ -1,30 +1,29 @@
 /**
  * Build Your Own Cookie Box: pick a tier of cookies, a box size, and fill each slot with the cookies you like.
  *
- * Everything it offers comes from the products it is given: a tier is the cookies' subcategory (simple, fancy,
- * complex), and a box is priced from the cookies in it, each at its own price for that size through getPrice
- * (data_normalizer.js), so a box always costs what its cookies cost and a price change in product_data.json reaches
- * it. It needs data_normalizer.js loaded before it, and styles/box_builder.css.
+ * Everything it offers comes from the products it is given. A tier is the cookies' subcategory (simple, fancy,
+ * complex). Every cookie carries its own price per cookie in product_data.json, and a box costs its cookies added
+ * up: the total counts up as each one goes in, and a size with a discount in the data (the dozen) takes it off the
+ * full box, rounded to the nearest dollar (priceOfCookies, data_normalizer.js). It needs data_normalizer.js loaded
+ * before it, and styles/box_builder.css.
  *
  * openBoxBuilder(products, { onAdd, onCancel }) opens it as a dialog; onAdd gets the finished cart item.
  */
 
-// How many cookies each box size holds. A size is offered only where every cookie of the tier is sold in it.
-const BOX_SIZES = [
-  { size: "Half Dozen", count: 6 },
-  { size: "Dozen", count: 12 },
-];
+// The sizes a box is built in. How many cookies each holds is the cookies' own "pieces" in the data; a size is
+// offered where every cookie of the tier is sold in it, holding the same count.
+const BOX_SIZE_NAMES = ["Half Dozen", "Dozen"];
 
 // The words for each tier; a tier the data adds later is shown by its own name.
 const TIER_WORDS = {
-  simple: { icon: "🍪", label: "Simple Cookies", note: "Classic favorites" },
-  fancy: { icon: "✨", label: "Fancy Cookies", note: "Special recipes" },
-  complex: { icon: "🎂", label: "Complex Cookies", note: "Premium creations" },
+  simple: { label: "Simple Cookies", note: "Classic favorites" },
+  fancy: { label: "Fancy Cookies", note: "Special recipes" },
+  complex: { label: "Complex Cookies", note: "Premium creations" },
 };
 
 const shortName = (cookie) => cookie.name.trim().replace(/ Cookies?$/, "");
 
-/** The cookies of each tier, cheapest tier first. */
+/** The cookies of each tier, cheapest tier first, each with its cheapest cookie's price and its cheapest box. */
 function boxTiers(products) {
   const tiers = new Map();
   for (const p of products) {
@@ -33,39 +32,24 @@ function boxTiers(products) {
     if (!tiers.has(key)) tiers.set(key, []);
     tiers.get(key).push(p);
   }
-  // The least a box of the tier can cost: its cheapest cookie, in its smallest box.
-  const fromPrice = (cookies) =>
-    Math.min(...boxSizesFor(cookies).flatMap((b) => cookies.map((c) => cheapestBox(b, c))));
   return [...tiers.entries()]
-    .map(([key, cookies]) => ({
-      key,
-      cookies,
-      ...(TIER_WORDS[key] || { icon: "🍪", label: key, note: "" }),
-    }))
+    .map(([key, cookies]) => ({ key, cookies, ...(TIER_WORDS[key] || { label: key, note: "" }) }))
     .filter((t) => boxSizesFor(t.cookies).length > 0)
-    .map((t) => ({ ...t, from: fromPrice(t.cookies) }))
+    .map((t) => ({
+      ...t,
+      perCookie: Math.min(...t.cookies.map((c) => c.pricePerCookie)),
+      from: Math.min(
+        ...boxSizesFor(t.cookies).flatMap((b) => t.cookies.map((c) => getPrice(c, b.size)))
+      ),
+    }))
     .sort((a, b) => a.from - b.from);
 }
 
-/** The box sizes every one of these cookies is sold in. */
+/** The box sizes every one of these cookies is sold in, with how many cookies each holds. */
 function boxSizesFor(cookies) {
-  return BOX_SIZES.filter((b) =>
-    cookies.every((c) => (c.sizes || []).some((s) => normalizeKey(s) === normalizeKey(b.size)))
+  return BOX_SIZE_NAMES.map((size) => ({ size, count: piecesIn(cookies[0], size) })).filter(
+    (b) => b.count > 0 && cookies.every((c) => piecesIn(c, b.size) === b.count)
   );
-}
-
-/** A box filled with one cookie, at that cookie's own price for the size. */
-function cheapestBox(box, cookie) {
-  return boxPrice(box, Array(box.count).fill(cookie));
-}
-
-/** A box's price: each cookie in it at its own price for the box's size, shared by the box's count. */
-function boxPrice(box, slots) {
-  const total = slots.reduce(
-    (sum, cookie) => sum + (cookie ? getPrice(cookie, box.size) / box.count : 0),
-    0
-  );
-  return Math.round(total * 100) / 100;
 }
 
 /** A product's photo, its path written the web's way. */
@@ -150,7 +134,7 @@ function openBoxBuilder(products, { onAdd, onCancel } = {}) {
           .join("")}</span>
         <span class="bb-choice-text">
           <span class="bb-choice-name">${t.label}</span>
-          <span class="bb-choice-note">${t.cookies.length} varieties${t.note ? ` · ${t.note}` : ""}</span>
+          <span class="bb-choice-note">${formatMoney(t.perCookie)} a cookie · ${t.cookies.length} varieties${t.note ? ` · ${t.note}` : ""}</span>
         </span>
         <span class="bb-choice-price">from ${formatMoney(t.from)}</span>
       </button>`
@@ -167,13 +151,18 @@ function openBoxBuilder(products, { onAdd, onCancel } = {}) {
     choices.className = "bb-choices bb-list";
     choices.innerHTML = sizes
       .map((b, i) => {
-        const price = Math.min(...tier.cookies.map((c) => cheapestBox(b, c)));
+        const full = Array(b.count).fill(
+          tier.cookies.find((c) => c.pricePerCookie === tier.perCookie)
+        );
+        const added = priceOfCookies(full, null);
+        const price = priceOfCookies(full, b.size);
+        const saved = added - price;
         return `
       <button type="button" class="bb-choice" data-i="${i}">
         <span class="bb-count">${b.count}</span>
         <span class="bb-choice-text">
           <span class="bb-choice-name">${b.size}</span>
-          <span class="bb-choice-note">${b.count} cookies, mixed any way you like</span>
+          <span class="bb-choice-note">${b.count} × ${formatMoney(tier.perCookie)}${saved > 0 ? ` · you save ${formatMoney(saved)}` : ""}</span>
         </span>
         <span class="bb-choice-price">${formatMoney(price)}</span>
       </button>`;
@@ -211,13 +200,16 @@ function openBoxBuilder(products, { onAdd, onCancel } = {}) {
             : `<div class="bb-slot" data-slot="${i}"></div>`
         )
         .join("");
-      const filled = slots.filter(Boolean).length;
+      const inBox = slots.filter(Boolean);
+      const filled = inBox.length;
       const left = box.count - filled;
-      const price =
-        left === 0
-          ? boxPrice(box, slots)
-          : Math.min(...tier.cookies.map((c) => cheapestBox(box, c)));
-      $(".bb-tally").textContent = `${filled} of ${box.count} · ${box.size} ${formatMoney(price)}`;
+      // The cookies added up as they go in; once the box is full, its size's discount comes off.
+      const added = priceOfCookies(inBox, null);
+      const price = left === 0 ? priceOfCookies(inBox, box.size) : added;
+      const saved = added - price;
+      $(".bb-tally").textContent =
+        `${filled} of ${box.count} · ${formatMoney(price)}` +
+        (saved > 0 ? ` (saved ${formatMoney(saved)})` : "");
       done.disabled = left > 0;
       done.textContent = left > 0 ? `Add ${left} more` : `Add box to cart · ${formatMoney(price)}`;
       for (const btn of choices.querySelectorAll(".bb-cookie")) {
@@ -257,7 +249,7 @@ function openBoxBuilder(products, { onAdd, onCancel } = {}) {
     }
 
     done.onclick = () => {
-      const price = boxPrice(box, slots);
+      const price = priceOfCookies(slots, box.size);
       added = true;
       close();
       onAdd?.({

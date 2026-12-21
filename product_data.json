@@ -7,7 +7,7 @@
     "canGlutenfree": false,
     "canSugarfree": false,
     "canShip": false,
-    "weight": 2.0,
+    "weight": 2,
     "ingredients": "Flour, honey, Milk, Butter, Sugar, Eggs, Yeast, Salt",
     "allergens": ["Wheat", "Dairy", "Eggs"],
     "dietaryNotes": "From scratch Soft, fluffy sweet dinner rolls bread. Rich and fluffy.",
@@ -35,7 +35,7 @@
     "canGlutenfree": false,
     "canSugarfree": false,
     "canShip": true,
-    "weight": 1.0,
+    "weight": 1,
     "ingredients": "Pumpkin Puree, Bran, Flour, Molasses, Sugar, Brown sugar, Eggs, Vegetable Oil, Cinnamon, Nutmeg, Cloves, all spice, Baking Soda, Baking Powder, Salt",
     "allergens": ["Wheat", "Eggs", "soy"],
     "dietaryNotes": "Moist seasonal sweet bread with warm autumn spices.  Bread that feels like a cake.  Choice of topping~ Cream cheese frosting, chocolate chips, cream cheese chips or Cinnamon Sugar.",
@@ -86,7 +86,7 @@
     "canGlutenfree": false,
     "canSugarfree": false,
     "canShip": false,
-    "weight": 3.0,
+    "weight": 3,
     "ingredients": "Flour, Milk, Butter, Sugar, Eggs, Yeast, Cinnamon, Cream Cheese, Vanilla, Salt",
     "allergens": ["Wheat", "Dairy", "Eggs"],
     "dietaryNotes": "Fresh-baked with cream cheese frosting.",
@@ -114,7 +114,7 @@
     "canGlutenfree": false,
     "canSugarfree": false,
     "canShip": false,
-    "weight": 0.0,
+    "weight": 0,
     "ingredients": "Apples, Flour, shortening, Butter, Sugar, Cinnamon, Nutmeg, Lemon Juice, Salt",
     "allergens": ["Wheat", "Dairy"],
     "dietaryNotes": "Classic double-crust pie with fresh apples. Requires dish deposit.",
@@ -141,7 +141,7 @@
     "canGlutenfree": false,
     "canSugarfree": false,
     "canShip": false,
-    "weight": 5.0,
+    "weight": 5,
     "ingredients": "Pumpkin Puree, molasses, maple Syrup , shortening, Eggs, Sugar, Cinnamon, Ginger, Nutmeg, Flour, Butter, Salt. flour, shortening,",
     "allergens": ["Wheat", "Dairy", "Eggs"],
     "dietaryNotes": "Creamy traditional pumpkin pie with Maple Syrup & Molasses. Requires dish deposit.",
@@ -195,7 +195,7 @@
     "canGlutenfree": false,
     "canSugarfree": false,
     "canShip": false,
-    "weight": 5.0,
+    "weight": 5,
     "ingredients": "lemon zest, Lemon Juice, Sugar, Eggs, Butter, Cornstarch, Flour, Salt",
     "allergens": ["Wheat", "Dairy", "Eggs"],
     "dietaryNotes": "Tangy lemon filling with fluffy meringue topping. Requires dish deposit.",
@@ -222,7 +222,7 @@
     "canGlutenfree": true,
     "canSugarfree": false,
     "canShip": false,
-    "weight": 5.0,
+    "weight": 5,
     "ingredients": "Apples, Oranges, Flour, Butter, Brown Sugar, Cinnamon, Nutmeg, Salt",
     "allergens": ["Wheat", "Dairy"],
     "dietaryNotes": "Warm spiced apples with brown sugar topping. GF/SF options available. Requires dish deposit.",
@@ -249,7 +249,7 @@
     "canGlutenfree": false,
     "canSugarfree": false,
     "canShip": false,
-    "weight": 2.0,
+    "weight": 2,
     "ingredients": "Pumpkin Puree, Flour, Sugar, Eggs, Vegetable Oil, Baking Powder, Cinnamon, Nutmeg, Salt",
     "allergens": ["Wheat", "Eggs"],
     "dietaryNotes": "Moist autumn muffins with pumpkin spice.",
@@ -277,7 +277,7 @@
     "canGlutenfree": true,
     "canSugarfree": false,
     "canShip": false,
-    "weight": 2.0,
+    "weight": 2,
     "ingredients": "Flour, Cocoa Powder, Sugar, Eggs, Butter, Milk, Vanilla, Baking Powder, Chocolate Chips, Salt, Nutella Center Heavy Cream",
     "allergens": ["Wheat", "Dairy", "Eggs", "Soy", "Tree Nuts"],
     "dietaryNotes": "Delicate chocolate cupcakes with rich Nutella Hazelnut molten center. GF options available.",
@@ -305,7 +305,7 @@
     "canGlutenfree": false,
     "canSugarfree": false,
     "canShip": false,
-    "weight": 2.0,
+    "weight": 2,
     "ingredients": "Flour, Cocoa Powder, Sugar, Eggs, Butter, Milk, Vanilla, Cream Filling, Chocolate Ganache, Salt",
     "allergens": ["Wheat", "Dairy", "Eggs", "Soy"],
     "dietaryNotes": "Chocolate cupcakes with creamy filling and chocolate coating.",
@@ -348,10 +348,14 @@
     "sfAllergens": [],
     "customizations": [],
     "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "sizePrice": {
-      "3 Pack": 9,
-      "Half Dozen": 12,
-      "Dozen": 20
+    "pricePerCookie": 3,
+    "pieces": {
+      "3 Pack": 3,
+      "Half Dozen": 6,
+      "Dozen": 12
+    },
+    "discounts": {
+      "Dozen": 0.1
     }
   },
   {
@@ -376,10 +380,14 @@
     "sfIngredients": "",
     "sfAllergens": [],
     "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "sizePrice": {
-      "3 Pack": 9,
-      "Half Dozen": 12,
-      "Dozen": 20
+    "pricePerCookie": 3,
+    "pieces": {
+      "3 Pack": 3,
+      "Half Dozen": 6,
+      "Dozen": 12
+    },
+    "discounts": {
+      "Dozen": 0.1
     }
   },
   {
@@ -425,10 +433,14 @@
       }
     ],
     "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "sizePrice": {
-      "3 Pack": 9,
-      "Half Dozen": 12,
-      "Dozen": 20
+    "pricePerCookie": 3,
+    "pieces": {
+      "3 Pack": 3,
+      "Half Dozen": 6,
+      "Dozen": 12
+    },
+    "discounts": {
+      "Dozen": 0.1
     }
   },
   {
@@ -454,10 +466,14 @@
     "sfAllergens": [],
     "customizations": [],
     "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "sizePrice": {
-      "3 Pack": 9,
-      "Half Dozen": 12,
-      "Dozen": 20
+    "pricePerCookie": 3,
+    "pieces": {
+      "3 Pack": 3,
+      "Half Dozen": 6,
+      "Dozen": 12
+    },
+    "discounts": {
+      "Dozen": 0.1
     }
   },
   {
@@ -483,10 +499,14 @@
     "sfAllergens": [],
     "customizations": [],
     "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "sizePrice": {
-      "3 Pack": 12,
-      "Half Dozen": 20,
-      "Dozen": 32
+    "pricePerCookie": 4,
+    "pieces": {
+      "3 Pack": 3,
+      "Half Dozen": 6,
+      "Dozen": 12
+    },
+    "discounts": {
+      "Dozen": 0.1
     }
   },
   {
@@ -512,10 +532,14 @@
     "sfAllergens": [],
     "customizations": [],
     "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "sizePrice": {
-      "3 Pack": 9,
-      "Half Dozen": 12,
-      "Dozen": 20
+    "pricePerCookie": 3,
+    "pieces": {
+      "3 Pack": 3,
+      "Half Dozen": 6,
+      "Dozen": 12
+    },
+    "discounts": {
+      "Dozen": 0.1
     }
   },
   {
@@ -541,10 +565,14 @@
     "sfAllergens": [],
     "customizations": [],
     "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "sizePrice": {
-      "3 Pack": 12,
-      "Half Dozen": 20,
-      "Dozen": 32
+    "pricePerCookie": 4,
+    "pieces": {
+      "3 Pack": 3,
+      "Half Dozen": 6,
+      "Dozen": 12
+    },
+    "discounts": {
+      "Dozen": 0.1
     }
   },
   {
@@ -570,10 +598,14 @@
     "sfAllergens": [],
     "customizations": [],
     "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "sizePrice": {
-      "3 Pack": 12,
-      "Half Dozen": 20,
-      "Dozen": 32
+    "pricePerCookie": 4,
+    "pieces": {
+      "3 Pack": 3,
+      "Half Dozen": 6,
+      "Dozen": 12
+    },
+    "discounts": {
+      "Dozen": 0.1
     }
   },
   {
@@ -615,10 +647,14 @@
       }
     ],
     "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "sizePrice": {
-      "3 Pack": 9,
-      "Half Dozen": 12,
-      "Dozen": 20
+    "pricePerCookie": 3,
+    "pieces": {
+      "3 Pack": 3,
+      "Half Dozen": 6,
+      "Dozen": 12
+    },
+    "discounts": {
+      "Dozen": 0.1
     }
   },
   {
@@ -644,10 +680,14 @@
     "sfAllergens": [],
     "customizations": [],
     "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "sizePrice": {
-      "3 Pack": 12,
-      "Half Dozen": 20,
-      "Dozen": 32
+    "pricePerCookie": 4,
+    "pieces": {
+      "3 Pack": 3,
+      "Half Dozen": 6,
+      "Dozen": 12
+    },
+    "discounts": {
+      "Dozen": 0.1
     }
   },
   {
@@ -672,10 +712,14 @@
     "sfIngredients": "",
     "sfAllergens": [],
     "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "sizePrice": {
-      "3 Pack": 15,
-      "Half Dozen": 25,
-      "Dozen": 45
+    "pricePerCookie": 5,
+    "pieces": {
+      "3 Pack": 3,
+      "Half Dozen": 6,
+      "Dozen": 12
+    },
+    "discounts": {
+      "Dozen": 0.1
     }
   },
   {
@@ -701,10 +745,14 @@
     "sfAllergens": [],
     "customizations": [],
     "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "sizePrice": {
-      "3 Pack": 15,
-      "Half Dozen": 25,
-      "Dozen": 45
+    "pricePerCookie": 5,
+    "pieces": {
+      "3 Pack": 3,
+      "Half Dozen": 6,
+      "Dozen": 12
+    },
+    "discounts": {
+      "Dozen": 0.1
     }
   },
   {
@@ -730,10 +778,14 @@
     "sfAllergens": [],
     "customizations": [],
     "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "sizePrice": {
-      "3 Pack": 15,
-      "Half Dozen": 25,
-      "Dozen": 45
+    "pricePerCookie": 5,
+    "pieces": {
+      "3 Pack": 3,
+      "Half Dozen": 6,
+      "Dozen": 12
+    },
+    "discounts": {
+      "Dozen": 0.1
     }
   },
   {
@@ -759,10 +811,14 @@
     "sfAllergens": [],
     "customizations": [],
     "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "sizePrice": {
-      "3 Pack": 15,
-      "Half Dozen": 25,
-      "Dozen": 45
+    "pricePerCookie": 5,
+    "pieces": {
+      "3 Pack": 3,
+      "Half Dozen": 6,
+      "Dozen": 12
+    },
+    "discounts": {
+      "Dozen": 0.1
     }
   },
   {
@@ -773,7 +829,7 @@
     "canGlutenfree": true,
     "canSugarfree": false,
     "canShip": true,
-    "weight": 1.0,
+    "weight": 1,
     "ingredients": "Butter, brown sugar, corn syrup, heavy cream, salt",
     "allergens": ["Dairy"],
     "dietaryNotes": "Soft melt in your mouth caramels.  ",
@@ -801,7 +857,7 @@
     "canGlutenfree": false,
     "canSugarfree": false,
     "canShip": true,
-    "weight": 3.0,
+    "weight": 3,
     "ingredients": "Flour, Cocoa Powder, Sugar, Butter, Eggs, Chocolate Chips, Vanilla, Salt",
     "allergens": ["Wheat", "Dairy", "Eggs", "Soy"],
     "dietaryNotes": "Fudgy chocolate brownies with chocolate chips. Large pan serves 12",
@@ -868,7 +924,7 @@
     "canGlutenfree": false,
     "canSugarfree": false,
     "canShip": true,
-    "weight": 2.0,
+    "weight": 2,
     "ingredients": "Cocoa Powder, flour, butter, vegetable oil, eggs, chocolate, heavy cream, powdered sugar, marshmellows",
     "allergens": ["Wheat", "Dairy", "Soy"],
     "dietaryNotes": "Remember Ding Dongs as a child?  These are a homemade version in a mini cake.  Rich chocolatey fudge cake with a marshmellow cream center topped with a thick ganache frosting and a swirl of decorative candy.",

@@ -112,6 +112,11 @@ function computeComplexity(product) {
  * @returns {number} - Price for the size, or the first price (with a warning) when no size matches
  */
 function getPrice(product, selectedSize) {
+  // A product sold by the piece (a cookie) has no price per size: each size is worked out from its price per piece.
+  if (typeof product?.pricePerCookie === "number") {
+    return priceOfCookies(Array(piecesIn(product, selectedSize)).fill(product), selectedSize);
+  }
+
   const prices = product?.sizePrice;
   const priceKeys = prices ? Object.keys(prices) : [];
   if (priceKeys.length === 0) {
@@ -128,6 +133,34 @@ function getPrice(product, selectedSize) {
     priceKeys
   );
   return prices[priceKeys[0]];
+}
+
+/**
+ * How many pieces a size of this product holds, from its own "pieces" in product_data.json; 0 for a size it lacks.
+ * @param {Object} product - A product sold by the piece
+ * @param {string} size - Size as shown, stored in a cart, or normalized
+ * @returns {number}
+ */
+function piecesIn(product, size) {
+  const wanted = normalizeKey(String(size ?? ""));
+  const key = Object.keys(product?.pieces || {}).find((k) => normalizeKey(k) === wanted);
+  return key === undefined ? 0 : product.pieces[key];
+}
+
+/**
+ * The price of a box of these cookies at this size: each cookie's own price per cookie, added up; where the size has
+ * a discount in the data ("discounts", e.g. the dozen), that much off the sum, rounded to the nearest dollar.
+ * @param {Object[]} cookies - The cookies in the box, one entry per cookie (a cookie twice is two entries)
+ * @param {string} size - The box's size
+ * @returns {number} - Dollars
+ */
+function priceOfCookies(cookies, size) {
+  const sum = cookies.reduce((total, c) => total + (c?.pricePerCookie || 0), 0);
+  const wanted = normalizeKey(String(size ?? ""));
+  const discounts = cookies.find((c) => c?.discounts)?.discounts || {};
+  const key = Object.keys(discounts).find((k) => normalizeKey(k) === wanted);
+  if (key === undefined) return Math.round(sum * 100) / 100;
+  return Math.round(sum * (1 - discounts[key]));
 }
 
 /**
@@ -177,6 +210,8 @@ globalThis.DataNormalizer = {
   normalizeProductData,
   getPrice,
   getSizePrices,
+  piecesIn,
+  priceOfCookies,
   formatMoney,
   getSizeDisplayName,
 };
@@ -185,6 +220,8 @@ globalThis.DataNormalizer = {
 globalThis.normalizeProductData = normalizeProductData;
 globalThis.getPrice = getPrice;
 globalThis.getSizePrices = getSizePrices;
+globalThis.piecesIn = piecesIn;
+globalThis.priceOfCookies = priceOfCookies;
 globalThis.formatMoney = formatMoney;
 globalThis.normalizeKey = normalizeKey;
 globalThis.getSizeDisplayName = getSizeDisplayName;
