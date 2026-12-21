@@ -347,10 +347,9 @@
     "sfIngredients": "",
     "sfAllergens": [],
     "customizations": [],
-    "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "pricePerCookie": 3,
+    "sizes": ["Half Dozen", "Dozen"],
+    "pricePerCookie": 4,
     "pieces": {
-      "3 Pack": 3,
       "Half Dozen": 6,
       "Dozen": 12
     },
@@ -379,10 +378,9 @@
     "gfAllergens": [],
     "sfIngredients": "",
     "sfAllergens": [],
-    "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "pricePerCookie": 3,
+    "sizes": ["Half Dozen", "Dozen"],
+    "pricePerCookie": 4,
     "pieces": {
-      "3 Pack": 3,
       "Half Dozen": 6,
       "Dozen": 12
     },
@@ -432,10 +430,9 @@
         ]
       }
     ],
-    "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "pricePerCookie": 3,
+    "sizes": ["Half Dozen", "Dozen"],
+    "pricePerCookie": 4,
     "pieces": {
-      "3 Pack": 3,
       "Half Dozen": 6,
       "Dozen": 12
     },
@@ -465,10 +462,9 @@
     "sfIngredients": "",
     "sfAllergens": [],
     "customizations": [],
-    "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "pricePerCookie": 3,
+    "sizes": ["Half Dozen", "Dozen"],
+    "pricePerCookie": 4,
     "pieces": {
-      "3 Pack": 3,
       "Half Dozen": 6,
       "Dozen": 12
     },
@@ -498,10 +494,9 @@
     "sfIngredients": "",
     "sfAllergens": [],
     "customizations": [],
-    "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "pricePerCookie": 4,
+    "sizes": ["Half Dozen", "Dozen"],
+    "pricePerCookie": 4.5,
     "pieces": {
-      "3 Pack": 3,
       "Half Dozen": 6,
       "Dozen": 12
     },
@@ -531,10 +526,9 @@
     "sfIngredients": "",
     "sfAllergens": [],
     "customizations": [],
-    "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "pricePerCookie": 3,
+    "sizes": ["Half Dozen", "Dozen"],
+    "pricePerCookie": 4,
     "pieces": {
-      "3 Pack": 3,
       "Half Dozen": 6,
       "Dozen": 12
     },
@@ -564,10 +558,9 @@
     "sfIngredients": "",
     "sfAllergens": [],
     "customizations": [],
-    "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "pricePerCookie": 4,
+    "sizes": ["Half Dozen", "Dozen"],
+    "pricePerCookie": 4.5,
     "pieces": {
-      "3 Pack": 3,
       "Half Dozen": 6,
       "Dozen": 12
     },
@@ -597,10 +590,9 @@
     "sfIngredients": "",
     "sfAllergens": [],
     "customizations": [],
-    "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "pricePerCookie": 4,
+    "sizes": ["Half Dozen", "Dozen"],
+    "pricePerCookie": 4.5,
     "pieces": {
-      "3 Pack": 3,
       "Half Dozen": 6,
       "Dozen": 12
     },
@@ -646,10 +638,9 @@
         ]
       }
     ],
-    "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "pricePerCookie": 3,
+    "sizes": ["Half Dozen", "Dozen"],
+    "pricePerCookie": 4,
     "pieces": {
-      "3 Pack": 3,
       "Half Dozen": 6,
       "Dozen": 12
     },
@@ -679,10 +670,9 @@
     "sfIngredients": "",
     "sfAllergens": [],
     "customizations": [],
-    "sizes": ["3 Pack", "Half Dozen", "Dozen"],
-    "pricePerCookie": 4,
+    "sizes": ["Half Dozen", "Dozen"],
+    "pricePerCookie": 4.5,
     "pieces": {
-      "3 Pack": 3,
       "Half Dozen": 6,
       "Dozen": 12
     },
@@ -711,10 +701,9 @@
     "gfAllergens": [],
     "sfIngredients": "",
     "sfAllergens": [],
-    "sizes": ["3 Pack", "Half Dozen", "Dozen"],
+    "sizes": ["Half Dozen", "Dozen"],
     "pricePerCookie": 5,
     "pieces": {
-      "3 Pack": 3,
       "Half Dozen": 6,
       "Dozen": 12
     },
@@ -744,10 +733,9 @@
     "sfIngredients": "",
     "sfAllergens": [],
     "customizations": [],
-    "sizes": ["3 Pack", "Half Dozen", "Dozen"],
+    "sizes": ["Half Dozen", "Dozen"],
     "pricePerCookie": 5,
     "pieces": {
-      "3 Pack": 3,
       "Half Dozen": 6,
       "Dozen": 12
     },
@@ -777,10 +765,9 @@
     "sfIngredients": "",
     "sfAllergens": [],
     "customizations": [],
-    "sizes": ["3 Pack", "Half Dozen", "Dozen"],
+    "sizes": ["Half Dozen", "Dozen"],
     "pricePerCookie": 5,
     "pieces": {
-      "3 Pack": 3,
       "Half Dozen": 6,
       "Dozen": 12
     },
@@ -810,10 +797,9 @@
     "sfIngredients": "",
     "sfAllergens": [],
     "customizations": [],
-    "sizes": ["3 Pack", "Half Dozen", "Dozen"],
+    "sizes": ["Half Dozen", "Dozen"],
     "pricePerCookie": 5,
     "pieces": {
-      "3 Pack": 3,
       "Half Dozen": 6,
       "Dozen": 12
     },

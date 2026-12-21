@@ -138,14 +138,17 @@ ACCENT (10% - CTA): #27ae60 (green)
 ### Key JavaScript Functions
 
 **product_loader.js:**
-- `loadProducts()` - Fetches products.json
-- `createAccordionSection()` - Builds category accordions
-- `createProductThumbnail()` - Renders product cards
-- `openProductModal()` - Opens detail modal
-- `window.addToCart()` - Adds item to cart (exposed globally)
-- `applyFilters()` - GF/SF filtering
-- `searchProducts()` - Text search
-- `sortProducts()` - A-Z, Z-A, Price
+- `loadProducts()` - Fetches product_data.json and normalizes it (`normalizeProductData`)
+- `displayProducts()` / `createProductCardMobile()` - Renders the product cards
+- `filterAndDisplay()` - Category, search (`applySearchFilter`) and GF/SF/Ship (`applyQuickFilters`) filters
+- `sortProducts()` - Featured, A-Z, Z-A, price low to high and high to low
+- `openProductModal()` / `closeProductModal()` - The product dialog
+- `openShopBoxBuilder()` - Build Your Own Cookie Box (components/box_builder.js)
+
+**Prices (scripts/data_normalizer.js):** every price is read through `getPrice(product, size)`. A cookie's sizes are
+worked out from its `pricePerCookie`, its `pieces` per size and its `discounts` in product_data.json
+(`priceOfCookies`: the cookies added up, a size's discount off and rounded to the nearest dollar); every other
+product reads its `sizePrice`.
 
 **cart.js:**
 - `loadCart()` - Reads localStorage

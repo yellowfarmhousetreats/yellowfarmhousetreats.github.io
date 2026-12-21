@@ -561,7 +561,6 @@ function showCustomizationPicker(product) {
   const productNameEl = document.getElementById("customProductName");
   const optionsGrid = document.getElementById("customOptions");
   const subtitle = builder.querySelector(".custom-subtitle");
-  const targetSection = builder.querySelector(".custom-target");
   const doneBtn = document.getElementById("customDone");
 
   // Get the first customization with options
@@ -578,9 +577,6 @@ function showCustomizationPicker(product) {
   // Update UI for simple selection mode
   productNameEl.textContent = product.name;
   subtitle.textContent = customization.label || "Choose an option";
-
-  // Hide the slots grid (not needed for single selection)
-  targetSection.style.display = "none";
 
   // Find default option
   const defaultOption = options.find((o) => o.default)?.name || null;
@@ -650,9 +646,6 @@ function cancelCustomizationPicker() {
   pendingSize = null;
   pendingPrice = null;
 
-  // Show target section again for next time
-  builder.querySelector(".custom-target").style.display = "";
-
   // Go back to size picker
   document.getElementById("sizePicker").classList.remove("hidden");
 }
@@ -660,9 +653,6 @@ function cancelCustomizationPicker() {
 function finishCustomizationPicker(product, selectedOption, extraPrice) {
   const builder = document.getElementById("customBuilder");
   builder.classList.add("hidden");
-
-  // Show target section again for next time
-  builder.querySelector(".custom-target").style.display = "";
 
   // Calculate final price (base + any customization upcharge)
   const finalPrice = pendingPrice + extraPrice;
