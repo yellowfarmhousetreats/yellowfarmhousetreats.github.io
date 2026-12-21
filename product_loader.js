@@ -53,6 +53,10 @@ async function initializeProducts() {
   // Display products in flat grid
   displayProducts(products);
 
+  // Search as the customer types, and sort as they choose
+  document.getElementById("productSearch")?.addEventListener("input", filterAndDisplay);
+  document.getElementById("productSort")?.addEventListener("change", filterAndDisplay);
+
   // Listen for category filter events from visual nav
   document.addEventListener("categoryFilter", (event) => {
     const { category, subcategory } = event.detail;
@@ -167,12 +171,7 @@ function displayProducts(products) {
     return;
   }
 
-  // Sort: Cookies first, then alphabetically
-  const sorted = [...products].sort((a, b) => {
-    if (a.category === "Cookie" && b.category !== "Cookie") return -1;
-    if (a.category !== "Cookie" && b.category === "Cookie") return 1;
-    return a.name.localeCompare(b.name);
-  });
+  const sorted = sortProducts(products, document.getElementById("productSort")?.value);
 
   for (const item of sorted) {
     const card = createProductCardMobile(item);
@@ -300,6 +299,22 @@ function applySearchFilter(items, searchQuery) {
   });
 }
 
+// The products in the order the customer chose: featured (cookies first, then by name), by name either way, or by
+// each product's starting price (getDefaultPrice, through getPrice).
+function sortProducts(items, sortBy = "featured") {
+  const byName = (a, b) => a.name.trim().localeCompare(b.name.trim());
+  const byPrice = (a, b) => getDefaultPrice(a) - getDefaultPrice(b) || byName(a, b);
+  const featured = (a, b) => (b.category === "Cookie") - (a.category === "Cookie") || byName(a, b);
+  const orders = {
+    featured,
+    "name-asc": byName,
+    "name-desc": (a, b) => byName(b, a),
+    "price-asc": byPrice,
+    "price-desc": (a, b) => byPrice(b, a),
+  };
+  return [...items].sort(orders[sortBy] || featured);
+}
+
 function applyQuickFilters(items, gf, sf, ship) {
   if (!gf && !sf && !ship) return items;
   return items.filter((item) => {
@@ -373,6 +388,18 @@ function openProductModal(index) {
   if (nameEl) nameEl.id = "modalTitle";
 
   productModal.showModal();
+}
+
+// Build Your Own Cookie Box (components/box_builder.js), from the shop's own cookies, into the order.
+function openShopBoxBuilder() {
+  openBoxBuilder(menuItems, {
+    onAdd: (item) => {
+      cart.push(item);
+      updateCart();
+      showSuccess(`Added a ${item.name} to order!`);
+      if (typeof animateCartIcon === "function") animateCartIcon();
+    },
+  });
 }
 
 function closeProductModal() {

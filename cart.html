@@ -22,7 +22,7 @@
     />
     <!-- SnapWidget for Instagram -->
     <script src="https://snapwidget.com/js/snapwidget.js"></script>
-    <link rel="stylesheet" href="styles.min.css?v=1.0.0.018962" />
+    <link rel="stylesheet" href="styles.min.css?v=1.0.0.517976" />
   </head>
   <body>
     <div class="container">
@@ -470,7 +470,9 @@
     </div>
 
     <script src="scripts/data_normalizer.js?v=1.0.0.969581"></script>
-    <script src="cart.min.js?v=1.0.0.018962"></script>
+
+    <script src="scripts/cart_store.js?v=1.0.0.430801"></script>
+    <script src="cart.min.js?v=1.0.0.517976"></script>
 
     <!-- Navigation JavaScript -->
     <script>
@@ -541,20 +543,9 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
+      // The cart in hand, else the saved one (scripts/cart_store.js)
       function getCurrentCartItems() {
-        if (Array.isArray(globalThis.cart) && globalThis.cart.length > 0) {
-          return globalThis.cart;
-        }
-        try {
-          const stored = localStorage.getItem("cart");
-          if (stored) {
-            const parsed = JSON.parse(stored);
-            return Array.isArray(parsed) ? parsed : [];
-          }
-        } catch (error) {
-          console.warn("Failed to parse cart from storage", error);
-        }
-        return [];
+        return globalThis.cart?.length ? globalThis.cart : readCart();
       }
 
       // Update cart badge count
@@ -562,7 +553,7 @@
         const badge = document.getElementById("cartBadge");
         const cartIcon = document.querySelector(".cart-icon");
         const cartItems = getCurrentCartItems();
-        const itemCount = cartItems.reduce((sum, item) => sum + (item.quantity || 1), 0);
+        const itemCount = cartCount(cartItems);
 
         if (badge) {
           badge.textContent = itemCount;

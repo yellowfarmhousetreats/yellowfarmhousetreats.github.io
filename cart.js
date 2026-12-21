@@ -18,27 +18,15 @@ function formatCustomizations(customizations) {
   return ` • ${items.join(", ")}`;
 }
 
+// The cart is kept by scripts/cart_store.js, shared with the matcher and the pages' badges.
 function saveCart() {
-  localStorage.setItem("cart", JSON.stringify(cart));
+  writeCart(cart);
   globalThis.cart = cart;
 }
 
 function loadCart() {
-  const saved = localStorage.getItem("cart");
-  if (saved) {
-    try {
-      const parsed = JSON.parse(saved);
-      // Filter out invalid items (missing name or price)
-      cart = Array.isArray(parsed)
-        ? parsed.filter((item) => item?.name && typeof item.price === "number")
-        : [];
-      globalThis.cart = cart;
-    } catch (e) {
-      console.error("Failed to load cart from localStorage:", e);
-      cart = [];
-      globalThis.cart = cart;
-    }
-  }
+  cart = readCart();
+  globalThis.cart = cart;
   return cart;
 }
 

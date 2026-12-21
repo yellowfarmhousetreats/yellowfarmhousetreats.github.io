@@ -30,7 +30,8 @@
     />
     <!-- SnapWidget for Instagram -->
     <script src="https://snapwidget.com/js/snapwidget.js"></script>
-    <link rel="stylesheet" href="styles.min.css?v=1.0.0.018962" />
+    <link rel="stylesheet" href="styles.min.css?v=1.0.0.517976" />
+    <link rel="stylesheet" href="styles/box_builder.css?v=1.0.0.430801" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -128,6 +129,14 @@
             </a>
           </div>
 
+          <!-- BUILD YOUR OWN COOKIE BOX (components/box_builder.js) -->
+          <div class="matcher-promo">
+            <button type="button" class="matcher-link" onclick="openShopBoxBuilder()">
+              <span class="matcher-icon">📦</span>
+              <span>Mix your own: <strong>Build a Cookie Box!</strong></span>
+              <span class="matcher-arrow">→</span>
+            </button>
+          </div>
           <!-- VISUAL CATEGORY NAVIGATION -->
           <div id="visualCategoryNav" class="visual-category-nav-container"></div>
 
@@ -152,6 +161,23 @@
             </button>
           </div>
 
+          <!-- SEARCH AND SORT -->
+          <div class="shop-tools">
+            <input
+              type="search"
+              id="productSearch"
+              placeholder="Search treats..."
+              aria-label="Search treats"
+              autocomplete="off"
+            />
+            <select id="productSort" aria-label="Sort treats">
+              <option value="featured">Featured</option>
+              <option value="name-asc">Name: A to Z</option>
+              <option value="name-desc">Name: Z to A</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+            </select>
+          </div>
           <!-- FLAT PRODUCT GRID (replaces accordions) -->
           <div class="products-grid-mobile" id="productsGrid">
             <!-- Product cards will be generated here -->
@@ -201,10 +227,12 @@
 
     <!-- Load component scripts before product_loader -->
     <script src="scripts/data_normalizer.js?v=1.0.0.969581"></script>
+    <script src="scripts/cart_store.js?v=1.0.0.430801"></script>
     <script src="components/size_selector.js?v=1.0.0.969581"></script>
     <script src="components/visual_category_nav.js?v=1.0.0.969581"></script>
-    <script src="product_loader.min.js?v=1.0.0.018962"></script>
-    <script src="cart.min.js?v=1.0.0.018962"></script>
+    <script src="components/box_builder.js?v=1.0.0.430801"></script>
+    <script src="product_loader.min.js?v=1.0.0.517976"></script>
+    <script src="cart.min.js?v=1.0.0.517976"></script>
 
     <!-- Navigation JavaScript -->
     <script>
@@ -222,20 +250,9 @@
         }
       }
 
+      // The cart in hand, else the saved one (scripts/cart_store.js)
       function getCurrentCartItems() {
-        if (Array.isArray(globalThis.cart) && globalThis.cart.length > 0) {
-          return globalThis.cart;
-        }
-        try {
-          const stored = localStorage.getItem("cart");
-          if (stored) {
-            const parsed = JSON.parse(stored);
-            return Array.isArray(parsed) ? parsed : [];
-          }
-        } catch (error) {
-          console.warn("Failed to parse cart from storage", error);
-        }
-        return [];
+        return globalThis.cart?.length ? globalThis.cart : readCart();
       }
 
       // Update cart badge count
@@ -243,7 +260,7 @@
         const badge = document.getElementById("cartBadge");
         const cartIcon = document.querySelector(".cart-icon");
         const cartItems = getCurrentCartItems();
-        const itemCount = cartItems.reduce((sum, item) => sum + (item.quantity || 1), 0);
+        const itemCount = cartCount(cartItems);
 
         if (badge) {
           badge.textContent = itemCount;

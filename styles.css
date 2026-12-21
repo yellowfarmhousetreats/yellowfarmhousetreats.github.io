@@ -2301,6 +2301,41 @@ dialog::backdrop {
   transform: scale(0.98);
 }
 
+/* The box builder's strip is a button styled as the matcher's link */
+button.matcher-link {
+  width: 100%;
+  cursor: pointer;
+}
+
+/* Search and sort, above the product grid */
+.shop-tools {
+  display: flex;
+  gap: 8px;
+  padding: 8px 16px;
+}
+
+.shop-tools input[type="search"] {
+  flex: 1;
+  min-width: 0;
+}
+
+.shop-tools input[type="search"],
+.shop-tools select {
+  padding: 10px 14px;
+  border: 2px solid var(--border-light);
+  border-radius: 24px;
+  background: var(--color-white);
+  color: var(--charcoal);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+}
+
+.shop-tools input[type="search"]:focus,
+.shop-tools select:focus {
+  outline: none;
+  border-color: var(--wheat);
+}
+
 .matcher-icon {
   font-size: 1.2rem;
 }

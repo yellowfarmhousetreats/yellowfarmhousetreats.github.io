@@ -1,0 +1,190 @@
+/* Build Your Own Cookie Box (components/box_builder.js): a dialog, every rule scoped to it. */
+
+.box-builder {
+  width: min(500px, calc(100vw - 16px));
+  max-height: 100dvh;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  background: #faf7f2;
+  color: var(--charcoal, #2c2c2c);
+  font-family: var(--font-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+}
+
+.box-builder::backdrop {
+  background: rgba(44, 44, 44, 0.5);
+}
+
+.box-builder .bb-content {
+  padding: 20px;
+}
+
+.box-builder h2 {
+  font-family: var(--font-display, "Pacifico", cursive);
+  font-size: 1.8rem;
+  text-align: center;
+  margin: 0 0 8px;
+}
+
+.box-builder .bb-subtitle {
+  text-align: center;
+  color: #666;
+  margin: 0 0 20px;
+}
+
+.box-builder .bb-choices.bb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.box-builder .bb-choices.bb-cookies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.box-builder .bb-choice {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 16px 20px;
+  background: white;
+  border: 2px solid #e8e0d5;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+
+.box-builder .bb-choice:hover,
+.box-builder .bb-cookie:hover {
+  border-color: var(--wheat, #e8c547);
+  background: rgba(232, 197, 71, 0.1);
+}
+
+.box-builder .bb-choice-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.box-builder .bb-choice-note {
+  grid-column: 1;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.box-builder .bb-choice-price {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-weight: 600;
+  color: var(--warm-brown, #8b6f47);
+}
+
+.box-builder .bb-cookie {
+  padding: 10px 14px;
+  background: white;
+  border: 2px solid #e8e0d5;
+  border-radius: 12px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.box-builder .bb-box h4 {
+  font-size: 0.9rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 12px;
+}
+
+.box-builder .bb-slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 400px) {
+  .box-builder .bb-slots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.box-builder .bb-slot {
+  aspect-ratio: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: 2px dashed #ccc;
+  border-radius: 12px;
+  color: #ccc;
+  font: inherit;
+  font-weight: 600;
+}
+
+.box-builder .bb-slot.over {
+  border-color: var(--wheat, #e8c547);
+  background: rgba(232, 197, 71, 0.15);
+}
+
+.box-builder .bb-slot.filled {
+  border-style: solid;
+  border-color: #4caf50;
+  background: #e8f5e9;
+  color: var(--charcoal, #2c2c2c);
+  cursor: pointer;
+  font-size: 1.4rem;
+}
+
+.box-builder .bb-slot.filled span {
+  font-size: 0.65rem;
+  max-width: 100%;
+  padding: 0 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.box-builder .bb-slot.filled:hover {
+  background: #ffebee;
+  border-color: #f44336;
+}
+
+.box-builder .bb-actions {
+  display: flex;
+  gap: 12px;
+  padding-top: 20px;
+}
+
+.box-builder .bb-cancel,
+.box-builder .bb-done {
+  padding: 14px 20px;
+  border-radius: 24px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.box-builder .bb-cancel {
+  flex: 1;
+  background: white;
+  border: 2px solid #ccc;
+  color: #666;
+}
+
+.box-builder .bb-done {
+  flex: 2;
+  border: none;
+  background: #2e7d32;
+  color: white;
+}
+
+.box-builder .bb-done:disabled {
+  background: #9e9e9e;
+  cursor: not-allowed;
+}
