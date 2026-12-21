@@ -226,7 +226,8 @@ async function editCartItem(index) {
   }
 
   // Find the product in product_data.json
-  const product = productDataCache.find((p) => p.name === item.name);
+  // By name, spaces at the ends let go: a cart saved before the names were trimmed still finds its product.
+  const product = productDataCache.find((p) => p.name.trim() === item.name.trim());
 
   if (!product) {
     showError("Product not found. Cannot edit this item.");
