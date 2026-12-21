@@ -1661,25 +1661,6 @@ textarea {
   margin: 0;
 }
 
-/* ALLERGEN WARNINGS */
-.allergen-warnings {
-  margin: 10px 0;
-  padding: 8px 12px;
-  background: #fff3cd;
-  border: 1px solid #ffc107;
-  border-radius: 4px;
-  font-size: 0.85em;
-}
-
-.allergen-label {
-  font-weight: 600;
-  color: #856404;
-}
-
-.allergen-list {
-  color: #856404;
-}
-
 /* DEPOSIT MESSAGE */
 .deposit-message {
   margin: 10px 0;
@@ -2565,6 +2546,11 @@ button.matcher-link {
 }
 
 /* QUICK FILTERS */
+/* A filter no product offers is hidden by product_loader.js */
+.filter-toggle[hidden] {
+  display: none;
+}
+
 .quick-filters {
   display: flex;
   gap: 8px;

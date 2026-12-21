@@ -50,6 +50,12 @@ async function initializeProducts() {
   // Generate category chips (fallback/mobile)
   generateCategoryChips(products);
 
+  // A quick filter shows only while some product offers it (canGlutenfree, canSugarfree, canShip in the data)
+  const offered = { gf: "canGlutenfree", sf: "canSugarfree", ship: "canShip" };
+  for (const btn of document.querySelectorAll("#quickFilters .filter-toggle")) {
+    const flag = offered[btn.dataset.filter];
+    if (flag) btn.hidden = !products.some((p) => p[flag]);
+  }
   // Display products in flat grid
   displayProducts(products);
 
@@ -430,15 +436,6 @@ function createDietaryNotes(item) {
   return html;
 }
 
-function createAllergenWarnings(item) {
-  if (!item.allergens || item.allergens.length === 0) return "";
-  let html = '<div class="allergen-warnings">';
-  html += '<span class="allergen-label">⚠️ Contains: </span>';
-  html += `<span class="allergen-list">${item.allergens.join(", ")}</span>`;
-  html += "</div>";
-  return html;
-}
-
 function createDepositMessage(item) {
   if (!item.hasDeposit || !item.depositAmount) return "";
   let html = '<div class="deposit-message">';
@@ -691,7 +688,7 @@ function createModalContent(item, index) {
   html += `<h2 class="product-name">${item.name}</h2>`;
   html += createModalBadges(item);
   html += createDietaryNotes(item);
-  html += createAllergenWarnings(item);
+  // Ingredients and allergens stay in product_data.json but are not shown: the lists are not the baker's own yet.
   html += createDepositMessage(item);
   html += "</div>";
 
