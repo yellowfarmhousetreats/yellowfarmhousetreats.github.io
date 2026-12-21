@@ -2517,10 +2517,7 @@ button.matcher-link {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  position: sticky;
-  top: 166px; /* Below search bar */
   background: var(--cream);
-  z-index: 19;
   border-bottom: 2px solid var(--border-light);
 }
 
@@ -2812,15 +2809,9 @@ button.matcher-link {
   }
 }
 
-/* Desktop: 4 columns, adjust sticky positions */
+/* Desktop: wider spacing, more columns */
 @media (min-width: 768px) {
-  .search-container-mobile {
-    top: 80px;
-    padding: 16px 24px;
-  }
-
   .category-filter-mobile {
-    top: 140px;
     padding: 16px 24px;
     gap: 12px;
   }
