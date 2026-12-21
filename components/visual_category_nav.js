@@ -263,8 +263,9 @@ function getPriceRange(products) {
 
   const prices = products
     .map((p) => {
-      const sizes = p.sizePrice || {};
-      const priceValues = Object.values(sizes).filter((val) => typeof val === "number" && val > 0);
+      const priceValues = getSizePrices(p)
+        .map(({ price }) => price)
+        .filter((val) => typeof val === "number" && val > 0);
       return priceValues.length > 0 ? Math.min(...priceValues) : 0;
     })
     .filter((price) => price > 0);

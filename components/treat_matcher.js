@@ -209,8 +209,9 @@ function createCard(product, isTop) {
 }
 
 function getPrices(product) {
-  const sizePrice = product.sizePrice || {};
-  const prices = Object.values(sizePrice).filter((p) => typeof p === "number" && p > 0);
+  const prices = getSizePrices(product)
+    .map(({ price }) => price)
+    .filter((p) => typeof p === "number" && p > 0);
 
   if (prices.length === 0) return { min: 0, max: 0 };
 
@@ -463,20 +464,10 @@ function showSizePicker(product) {
   const modal = document.getElementById("sizePicker");
   const optionsContainer = document.getElementById("sizeOptions");
 
-  // Build size options from product.sizePrice, deduplicating normalized keys
-  const sizePrice = product.sizePrice || {};
-  const seen = new Set();
-  const sizes = [];
-
-  for (const [size, price] of Object.entries(sizePrice)) {
-    if (typeof price !== "number" || price <= 0) continue;
-    // Normalize: lowercase and replace underscores with spaces
-    const normalized = size.toLowerCase().replaceAll("_", " ");
-    if (!seen.has(normalized)) {
-      seen.add(normalized);
-      sizes.push([size, price]);
-    }
-  }
+  // Each size the product is sold in, with its price from getPrice
+  const sizes = getSizePrices(product)
+    .filter(({ price }) => typeof price === "number" && price > 0)
+    .map(({ size, price }) => [size, price]);
 
   if (sizes.length === 0) {
     // No sizes available, use default

@@ -67,7 +67,7 @@ function addToCart(index) {
     } else {
       // Fallback to first size
       size = item.sizes?.[0] || "";
-      sizePrice = item.sizePrice?.[size] || item.sizePrice?.[size.replaceAll(" ", "_")] || 0;
+      sizePrice = getPrice(item, size);
     }
     flavor = document.getElementById("modal-flavor")?.value || "Standard";
     qty = Number.parseInt(document.getElementById("modal-qty")?.value) || 1;
@@ -81,7 +81,7 @@ function addToCart(index) {
     }
   } else {
     size = document.getElementById(`size-${index}`)?.value || item.sizes?.[0] || "";
-    sizePrice = item.sizePrice?.[size] || item.sizePrice?.[size.replaceAll(" ", "_")] || 0;
+    sizePrice = getPrice(item, size);
     flavor = document.getElementById(`flavor-${index}`)?.value || "Standard";
     qty = Number.parseInt(document.getElementById(`qty-${index}`)?.value) || 1;
     glutenFree = document.getElementById(`gf-${index}`)?.checked || false;
@@ -260,8 +260,7 @@ async function editCartItem(index) {
   // Create size radio buttons
   sizeContainer.innerHTML = product.sizes
     .map((size, idx) => {
-      const sizeKey = size.replaceAll(" ", "_");
-      const price = product.sizePrice[sizeKey];
+      const price = getPrice(product, size);
       const checked = size === item.size ? "checked" : "";
       return `
       <label class="size-option ${checked ? "selected" : ""}">

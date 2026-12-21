@@ -104,57 +104,40 @@ function computeComplexity(product) {
 }
 
 /**
- * Gets price for a product size with fuzzy matching
- * @param {Object} product - Normalized product object
- * @param {string} selectedSize - Size string (can be original format)
- * @returns {number} - Price for the size, or fallback to first available price
+ * The one place a price is read: the price of `selectedSize` for `product`.
+ * A size matches a price key when both read the same through normalizeKey, so "Half Dozen", "Half_Dozen" and
+ * "half_dozen" are one size, whether the product was normalized or came straight from product_data.json.
+ * @param {Object} product - A product, normalized or raw
+ * @param {string} selectedSize - Size as shown, stored in a cart, or normalized
+ * @returns {number} - Price for the size, or the first price (with a warning) when no size matches
  */
 function getPrice(product, selectedSize) {
-  if (!product?.sizePrice) {
-    console.warn("getPrice: product missing sizePrice", product?.name);
-    return 0;
-  }
-
-  const prices = product.sizePrice;
-  const priceKeys = Object.keys(prices);
-
+  const prices = product?.sizePrice;
+  const priceKeys = prices ? Object.keys(prices) : [];
   if (priceKeys.length === 0) {
-    console.warn("getPrice: no prices defined for", product.name);
+    console.warn("getPrice: no prices defined for", product?.name);
     return 0;
   }
 
-  // Try exact match first (already normalized key)
-  if (selectedSize in prices) {
-    return prices[selectedSize];
-  }
+  const wanted = normalizeKey(String(selectedSize ?? ""));
+  const key = priceKeys.find((k) => normalizeKey(k) === wanted);
+  if (key !== undefined) return prices[key];
 
-  // Try normalized version of selected size
-  const normalizedSelection = normalizeKey(selectedSize);
-  if (normalizedSelection in prices) {
-    return prices[normalizedSelection];
-  }
-
-  // Try variations: with spaces instead of underscores
-  const spaceVersion = selectedSize.replaceAll("_", " ");
-  const normalizedSpace = normalizeKey(spaceVersion);
-  if (normalizedSpace in prices) {
-    return prices[normalizedSpace];
-  }
-
-  // Try case-insensitive match on original keys
-  const lowerSelection = selectedSize.toLowerCase();
-  for (const key of priceKeys) {
-    if (key.toLowerCase() === lowerSelection) {
-      return prices[key];
-    }
-  }
-
-  // No match found - warn and return first price as fallback
   console.warn(
     `getPrice: no match for "${selectedSize}" in ${product.name}, using fallback`,
     priceKeys
   );
   return prices[priceKeys[0]];
+}
+
+/**
+ * Each size a product is sold in, as it is shown, with its price from getPrice.
+ * @param {Object} product - A product, normalized or raw
+ * @returns {Array<{size: string, price: number}>} - In the product's own order of sizes
+ */
+function getSizePrices(product) {
+  const sizes = product?._originalSizes || product?.sizes || [];
+  return sizes.map((size) => ({ size, price: getPrice(product, size) }));
 }
 
 /**
@@ -182,11 +165,13 @@ globalThis.DataNormalizer = {
   normalizeKey,
   normalizeProductData,
   getPrice,
+  getSizePrices,
   getSizeDisplayName,
 };
 
 // Also expose individual functions for convenience
 globalThis.normalizeProductData = normalizeProductData;
 globalThis.getPrice = getPrice;
+globalThis.getSizePrices = getSizePrices;
 globalThis.normalizeKey = normalizeKey;
 globalThis.getSizeDisplayName = getSizeDisplayName;

@@ -55,39 +55,6 @@ function formatSizeLabel(key) {
 }
 
 /**
- * Gets price for a size from product
- * @param {Object} product - Product object with sizePrice
- * @param {string} size - Size key
- * @returns {number} - Price or 0 if not found
- */
-function getPriceForSize(product, size) {
-  if (!product?.sizePrice) return 0;
-
-  // Try exact match
-  if (size in product.sizePrice) {
-    return product.sizePrice[size];
-  }
-
-  // Try normalized key (spaces to underscores, lowercase)
-  const normalizedKey = size.toLowerCase().replace(/\s+/g, "_").replace(/-/g, "_");
-  if (normalizedKey in product.sizePrice) {
-    return product.sizePrice[normalizedKey];
-  }
-
-  // Try original sizes mapping
-  if (product._originalSizes) {
-    for (const origSize of product._originalSizes) {
-      const origNormalized = origSize.toLowerCase().replace(/\s+/g, "_").replace(/-/g, "_");
-      if (origNormalized === normalizedKey && origSize in product.sizePrice) {
-        return product.sizePrice[origSize];
-      }
-    }
-  }
-
-  return 0;
-}
-
-/**
  * Renders size selection pills for a product
  * @param {Object} product - Product object with sizes and sizePrice
  * @param {Object} options - Optional configuration
@@ -114,7 +81,7 @@ function renderSizePills(product, options = {}) {
 
   for (let i = 0; i < sizes.length; i++) {
     const size = sizes[i];
-    const price = getPriceForSize(product, size);
+    const price = getPrice(product, size);
     const isFirst = i === 0;
 
     // Create pill wrapper (label element for clickability)
