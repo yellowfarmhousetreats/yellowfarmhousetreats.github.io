@@ -2398,36 +2398,82 @@ button.matcher-link {
   text-shadow: 0 2px 6px rgba(60, 40, 20, 0.35);
 }
 
-/* The round logo beside the shop's name: above it on a phone, beside it from tablet up */
-.brand-name {
+/* The ingredients drawing under the name, as it always was */
+.header-illustration {
+  width: 100%;
+  height: auto;
+  max-height: 50px;
+  object-fit: contain;
+  opacity: 0.85;
+  filter: sepia(20%) saturate(80%);
+  margin-top: 4px;
+}
+
+/* The round logo to the left of the name and its drawing, the pair kept together as one block */
+.brand-wrapper {
+  flex-direction: row;
+  justify-content: center;
+  gap: 14px;
+}
+
+.brand-text {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  min-width: 0;
+}
+
+.brand-logo-link {
+  flex-shrink: 0;
+  line-height: 0;
 }
 
 .brand-logo {
-  width: 76px;
-  height: 76px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
-  border: 3px solid var(--cream);
-  box-shadow: 0 4px 14px rgba(60, 40, 20, 0.35);
+  border: 2px solid var(--cream);
+  box-shadow: 0 3px 10px rgba(60, 40, 20, 0.35);
   transition: transform 0.2s ease;
 }
 
-.brand-name:hover .brand-logo {
+.brand-logo-link:hover .brand-logo {
   transform: rotate(-4deg) scale(1.04);
 }
 
-@media (min-width: 768px) {
+/* On a phone the logo balances the call button from the other side, and the name steps down a size so it keeps to two lines */
+@media (max-width: 767px) {
+  .brand-wrapper {
+    gap: 8px;
+  }
+
+  .brand-logo-link {
+    order: 2;
+  }
+
+  .brand-logo {
+    width: 48px;
+    height: 48px;
+  }
+
   .brand-name {
-    flex-direction: row;
-    gap: 18px;
+    font-size: 1.45rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .brand-wrapper {
+    gap: 20px;
+  }
+
+  .header-illustration {
+    max-height: 60px;
   }
 
   .brand-logo {
     width: 96px;
     height: 96px;
+    border-width: 3px;
   }
 }
 
