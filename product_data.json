@@ -610,7 +610,7 @@
     "canShip": true,
     "weight": 1.2,
     "ingredients": "Pumpkin Puree, Flour, shortening, Sugar, Butter, Eggs, Cinnamon, Nutmeg, milk, brown sugar, molasses, Vanilla, Salt, cornstarch",
-    "allergens": ["Wheat", "Dairy", "Eggs", "Corn"],
+    "allergens": ["Wheat", "Dairy", "Eggs"],
     "dietaryNotes": "Seasonal pumpkin spice cookies with candy coating.  choice of chip flavors.",
     "hasDeposit": false,
     "depositAmount": 0,
