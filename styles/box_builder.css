@@ -1,190 +1,396 @@
-/* Build Your Own Cookie Box (components/box_builder.js): a dialog, every rule scoped to it. */
+/* Build Your Own Cookie Box (components/box_builder.js): a dialog, every rule scoped to it.
+   Fonts and colors are the site's own (styles.css :root), with fallbacks for the matcher page. */
 
 .box-builder {
-  width: min(500px, calc(100vw - 16px));
-  max-height: 100dvh;
+  width: min(520px, calc(100vw - 16px));
+  max-height: min(760px, calc(100dvh - 16px));
   padding: 0;
   border: none;
-  border-radius: 16px;
-  background: #faf7f2;
+  border-radius: 20px;
+  background: var(--cream, #faf7f2);
   color: var(--charcoal, #2c2c2c);
   font-family: var(--font-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.box-builder[open] {
+  display: flex;
+  flex-direction: column;
 }
 
 .box-builder::backdrop {
-  background: rgba(44, 44, 44, 0.5);
+  background: rgba(44, 44, 44, 0.55);
 }
 
 .box-builder .bb-content {
-  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 20px;
+}
+
+/* ---------- Header: back, step, close ---------- */
+.box-builder .bb-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  margin: 0 -20px;
+  padding: 12px 12px 4px;
+  background: var(--cream, #faf7f2);
+}
+
+.box-builder .bb-back,
+.box-builder .bb-close {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--warm-brown, #8b6f47);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.box-builder .bb-back:hover,
+.box-builder .bb-close:hover {
+  background: rgba(232, 197, 71, 0.2);
+}
+
+.box-builder .bb-back[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+.box-builder .bb-step {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a8f80;
 }
 
 .box-builder h2 {
+  margin: 0 0 4px;
   font-family: var(--font-display, "Pacifico", cursive);
-  font-size: 1.8rem;
+  font-size: 1.9rem;
+  font-weight: 400;
   text-align: center;
-  margin: 0 0 8px;
 }
 
 .box-builder .bb-subtitle {
+  margin: 0 0 18px;
+  font-family: var(--font-body, Georgia, serif);
+  font-size: 0.95rem;
+  color: #6b6257;
   text-align: center;
-  color: #666;
-  margin: 0 0 20px;
 }
 
-.box-builder .bb-choices.bb-list {
+/* ---------- Steps 1 and 2: a list of choices ---------- */
+.box-builder .bb-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-
-.box-builder .bb-choices.bb-cookies {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
+  padding-bottom: 20px;
 }
 
 .box-builder .bb-choice {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 4px 12px;
+  display: flex;
   align-items: center;
-  padding: 16px 20px;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
   background: white;
-  border: 2px solid #e8e0d5;
-  border-radius: 12px;
-  cursor: pointer;
-  text-align: left;
+  border: 2px solid #ece4d6;
+  border-radius: 16px;
   font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    transform 0.15s,
+    box-shadow 0.15s;
 }
 
 .box-builder .bb-choice:hover,
-.box-builder .bb-cookie:hover {
+.box-builder .bb-choice:focus-visible {
   border-color: var(--wheat, #e8c547);
-  background: rgba(232, 197, 71, 0.1);
+  box-shadow: 0 6px 18px rgba(139, 111, 71, 0.12);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.box-builder .bb-thumbs {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.box-builder .bb-thumbs img {
+  width: 44px;
+  height: 44px;
+  border: 2px solid white;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.box-builder .bb-thumbs img + img {
+  margin-left: -16px;
+}
+
+.box-builder .bb-count {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(232, 197, 71, 0.25);
+  color: var(--warm-brown, #8b6f47);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.box-builder .bb-choice-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
 }
 
 .box-builder .bb-choice-name {
-  font-weight: 700;
   font-size: 1.05rem;
+  font-weight: 700;
 }
 
 .box-builder .bb-choice-note {
-  grid-column: 1;
-  font-size: 0.85rem;
-  color: #888;
+  font-size: 0.82rem;
+  color: #8a8073;
 }
 
 .box-builder .bb-choice-price {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  font-weight: 600;
+  flex-shrink: 0;
+  font-weight: 700;
   color: var(--warm-brown, #8b6f47);
 }
 
-.box-builder .bb-cookie {
-  padding: 10px 14px;
-  background: white;
-  border: 2px solid #e8e0d5;
-  border-radius: 12px;
-  cursor: pointer;
-  font: inherit;
+/* ---------- Step 3: cookies to tap, and the box ---------- */
+.box-builder .bb-cookies {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
 }
 
-.box-builder .bb-box h4 {
-  font-size: 0.9rem;
-  color: #888;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin: 0 0 12px;
+.box-builder .bb-cookie {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px 10px;
+  background: white;
+  border: 2px solid #ece4d6;
+  border-radius: 14px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    transform 0.1s;
+}
+
+.box-builder .bb-cookie:hover:not(:disabled),
+.box-builder .bb-cookie:focus-visible {
+  border-color: var(--wheat, #e8c547);
+  outline: none;
+}
+
+.box-builder .bb-cookie:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.box-builder .bb-cookie:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.box-builder .bb-cookie img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.box-builder .bb-cookie-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.box-builder .bb-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 12px;
+  background: var(--color-accent, #27ae60);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.box-builder .bb-badge[hidden] {
+  display: none;
+}
+
+.box-builder .bb-box {
+  padding: 14px;
+  margin-bottom: 16px;
+  border-radius: 16px;
+  background: #f1e9db;
+}
+
+.box-builder .bb-box-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.box-builder .bb-box h3 {
+  margin: 0;
+  font-family: var(--font-display, "Pacifico", cursive);
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+.box-builder .bb-tally {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--warm-brown, #8b6f47);
 }
 
 .box-builder .bb-slots {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-
-@media (max-width: 400px) {
-  .box-builder .bb-slots {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
 }
 
 .box-builder .bb-slot {
+  position: relative;
   aspect-ratio: 1;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: white;
-  border: 2px dashed #ccc;
-  border-radius: 12px;
-  color: #ccc;
-  font: inherit;
-  font-weight: 600;
+  padding: 0;
+  border: 2px dashed #d6c9b4;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  overflow: hidden;
 }
 
 .box-builder .bb-slot.over {
   border-color: var(--wheat, #e8c547);
-  background: rgba(232, 197, 71, 0.15);
+  background: rgba(232, 197, 71, 0.25);
 }
 
 .box-builder .bb-slot.filled {
-  border-style: solid;
-  border-color: #4caf50;
-  background: #e8f5e9;
-  color: var(--charcoal, #2c2c2c);
+  border: 2px solid white;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
   cursor: pointer;
-  font-size: 1.4rem;
+}
+
+.box-builder .bb-slot.filled img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .box-builder .bb-slot.filled span {
-  font-size: 0.65rem;
-  max-width: 100%;
-  padding: 0 4px;
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  clip: rect(0 0 0 0);
 }
 
-.box-builder .bb-slot.filled:hover {
-  background: #ffebee;
-  border-color: #f44336;
+.box-builder .bb-slot.filled:hover::after {
+  content: "×";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.45);
+  color: white;
+  font-size: 1.4rem;
+  font-weight: 700;
 }
 
+/* ---------- The add button, kept in view ---------- */
 .box-builder .bb-actions {
-  display: flex;
-  gap: 12px;
-  padding-top: 20px;
+  position: sticky;
+  bottom: 0;
+  margin: 0 -20px;
+  padding: 12px 20px 16px;
+  background: linear-gradient(to top, var(--cream, #faf7f2) 75%, transparent);
 }
 
-.box-builder .bb-cancel,
+.box-builder .bb-actions[hidden] {
+  display: none;
+}
+
 .box-builder .bb-done {
-  padding: 14px 20px;
-  border-radius: 24px;
+  width: 100%;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 28px;
+  background: var(--color-accent, #27ae60);
+  color: white;
   font: inherit;
+  font-size: 1.02rem;
   font-weight: 700;
   cursor: pointer;
+  transition: background 0.15s;
 }
 
-.box-builder .bb-cancel {
-  flex: 1;
-  background: white;
-  border: 2px solid #ccc;
-  color: #666;
-}
-
-.box-builder .bb-done {
-  flex: 2;
-  border: none;
-  background: #2e7d32;
-  color: white;
+.box-builder .bb-done:hover:not(:disabled) {
+  background: var(--color-accent-dark, #1e8449);
 }
 
 .box-builder .bb-done:disabled {
-  background: #9e9e9e;
-  cursor: not-allowed;
+  background: #cfc6b8;
+  color: #6b6257;
+  cursor: default;
+}
+
+@media (max-width: 420px) {
+  .box-builder .bb-content {
+    padding: 0 14px;
+  }
+
+  .box-builder .bb-head,
+  .box-builder .bb-actions {
+    margin: 0 -14px;
+  }
+
+  .box-builder .bb-cookies {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .box-builder .bb-slots {
+    gap: 4px;
+  }
 }

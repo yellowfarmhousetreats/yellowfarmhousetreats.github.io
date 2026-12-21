@@ -2301,12 +2301,20 @@ dialog::backdrop {
   transform: scale(0.98);
 }
 
-/* The box builder's strip is a button styled as the matcher's link */
-button.matcher-link {
-  width: 100%;
-  cursor: pointer;
+/* The matcher's and the box builder's links share one band, side by side where they fit */
+.matcher-promo.promo-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
+.promo-pair .matcher-link {
+  flex: 1 1 220px;
+}
+
+button.matcher-link {
+  cursor: pointer;
+}
 /* Search and sort, above the product grid */
 .shop-tools {
   display: flex;
