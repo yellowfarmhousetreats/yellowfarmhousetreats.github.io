@@ -78,6 +78,7 @@ function boxBuilderDialog() {
           <span class="bb-tally"></span>
         </div>
         <div class="bb-slots"></div>
+        <p class="bb-summary"></p>
       </div>
       <div class="bb-choices"></div>
       <div class="bb-actions" hidden>
@@ -176,7 +177,7 @@ function openBoxBuilder(products, { onAdd, onCancel } = {}) {
 
   function fillBox(tier, box) {
     const slots = Array.from({ length: box.count }, () => null);
-    show(3, `Tap a cookie to add it; tap one in the box to take it out`, () => pickSize(tier));
+    show(3, `Tap a cookie to add it; tap one in your box to take it out`, () => pickSize(tier));
     choices.className = "bb-choices bb-cookies";
     choices.innerHTML = tier.cookies
       .map(
@@ -208,6 +209,9 @@ function openBoxBuilder(products, { onAdd, onCancel } = {}) {
       const added = priceOfCookies(inBox, null);
       const price = left === 0 ? priceOfCookies(inBox, box.size) : added;
       const saved = added - price;
+      $(".bb-summary").textContent = filled
+        ? summarizeBox(slots).replaceAll(", ", " · ")
+        : "Tap the cookies below to fill your box";
       $(".bb-tally").textContent =
         `${filled} of ${box.count} · ${formatMoney(price)}` +
         (saved > 0 ? ` (saved ${formatMoney(saved)})` : "");
