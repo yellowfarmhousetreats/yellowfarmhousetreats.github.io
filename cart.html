@@ -22,7 +22,7 @@
     />
     <!-- SnapWidget for Instagram -->
     <script src="https://snapwidget.com/js/snapwidget.js"></script>
-    <link rel="stylesheet" href="styles.min.css?v=1.0.0.074544" />
+    <link rel="stylesheet" href="styles.min.css?v=1.0.0.018962" />
   </head>
   <body>
     <div class="container">
@@ -85,6 +85,8 @@
                 <input
                   type="text"
                   id="customerName"
+                  minlength="2"
+                  pattern=".*\S.*\S.*"
                   name="name"
                   required
                   oninput="validateStep1()"
@@ -95,6 +97,7 @@
                 <input
                   type="tel"
                   id="customerPhone"
+                  pattern="\(\d{3}\) \d{3}-\d{4}"
                   name="phone"
                   required
                   placeholder="(000) 000-0000"
@@ -216,6 +219,7 @@
                   <input
                     type="text"
                     id="shippingAddress"
+                    minlength="5"
                     name="shipping_address"
                     placeholder="Street address"
                     oninput="validateStep2()"
@@ -228,6 +232,7 @@
                   <input
                     type="text"
                     id="shippingCity"
+                    minlength="2"
                     name="shipping_city"
                     oninput="validateStep2()"
                   />
@@ -237,6 +242,7 @@
                   <input
                     type="text"
                     id="shippingState"
+                    pattern="[A-Za-z]{2}"
                     name="shipping_state"
                     placeholder="ID"
                     maxlength="2"
@@ -250,6 +256,8 @@
                   <input
                     type="text"
                     id="shippingZip"
+                    pattern="\d{5}(-\d{4})?"
+                    inputmode="numeric"
                     name="shipping_zip"
                     onchange="calculateShipping(); validateStep2()"
                     oninput="validateStep2()"
@@ -461,8 +469,8 @@
       </dialog>
     </div>
 
-    <script src="scripts/data_normalizer.js?v=1.0.0.480441"></script>
-    <script src="cart.min.js?v=1.0.0.074544"></script>
+    <script src="scripts/data_normalizer.js?v=1.0.0.969581"></script>
+    <script src="cart.min.js?v=1.0.0.018962"></script>
 
     <!-- Navigation JavaScript -->
     <script>
@@ -487,53 +495,30 @@
         }
       }
 
-      // Validate Step 1 fields
+      // Each step's Continue turns on once its fields pass the rules their HTML attributes state
+      // (required, minlength, pattern, type="email"), as the browser checks them.
+      function fieldsValid(ids) {
+        return ids.every((id) => document.getElementById(id)?.checkValidity());
+      }
+
+      function enableWhen(buttonId, ready) {
+        const btn = document.getElementById(buttonId);
+        if (btn) btn.disabled = !ready;
+      }
+
       function validateStep1() {
-        const name = document.getElementById("customerName");
-        const phone = document.getElementById("customerPhone");
-        const email = document.getElementById("customerEmail");
-        const btn = document.getElementById("step1Btn");
-
-        if (!btn) return;
-
-        // Check all required fields
-        const nameValid = name && name.value.trim().length >= 2;
-        const phoneValid = phone && phone.value.replaceAll(/\D/g, "").length === 10;
-        const emailValid = email && email.validity.valid && email.value.includes("@");
-
-        btn.disabled = !(nameValid && phoneValid && emailValid);
+        enableWhen("step1Btn", fieldsValid(["customerName", "customerPhone", "customerEmail"]));
       }
 
-      // Validate Step 2 Pickup fields
       function validateStep2Pickup() {
-        const pickupDate = document.getElementById("pickupDate");
-        const pickupTime = document.getElementById("pickupTime");
-        const btn = document.getElementById("step2PickupBtn");
-
-        if (!btn) return;
-
-        const dateValid = pickupDate && pickupDate.value.trim() !== "";
-        const timeValid = pickupTime && pickupTime.value.trim() !== "";
-
-        btn.disabled = !(dateValid && timeValid);
+        enableWhen("step2PickupBtn", fieldsValid(["pickupDate", "pickupTime"]));
       }
 
-      // Validate Step 2 Shipping fields
       function validateStep2Shipping() {
-        const address = document.getElementById("shippingAddress");
-        const city = document.getElementById("shippingCity");
-        const state = document.getElementById("shippingState");
-        const zip = document.getElementById("shippingZip");
-        const btn = document.getElementById("step2ShipBtn");
-
-        if (!btn) return;
-
-        const addressValid = address && address.value.trim().length >= 5;
-        const cityValid = city && city.value.trim().length >= 2;
-        const stateValid = state && state.value.trim().length === 2;
-        const zipValid = zip && /^\d{5}(-\d{4})?$/.test(zip.value.trim());
-
-        btn.disabled = !(addressValid && cityValid && stateValid && zipValid);
+        enableWhen(
+          "step2ShipBtn",
+          fieldsValid(["shippingAddress", "shippingCity", "shippingState", "shippingZip"])
+        );
       }
 
       // Validate Step 2 for the fulfillment chosen: pickup or shipping
@@ -543,19 +528,11 @@
         if (method === "Shipping") validateStep2Shipping();
       }
 
-      // Validate Step 4 Payment selection
       function validateStep4() {
-        const paymentRadios = document.querySelectorAll('input[name="payment_method"]');
-        const btn = document.getElementById("submitBtn");
-
-        if (!btn) return;
-
-        let paymentSelected = false;
-        for (const radio of paymentRadios) {
-          if (radio.checked) paymentSelected = true;
-        }
-
-        btn.disabled = !paymentSelected;
+        enableWhen(
+          "submitBtn",
+          Boolean(document.querySelector('input[name="payment_method"]:checked'))
+        );
       }
 
       // Scroll to top smoothly

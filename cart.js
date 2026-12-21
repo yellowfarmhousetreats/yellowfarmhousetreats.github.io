@@ -11,7 +11,7 @@ function formatCustomizations(customizations) {
   if (!customizations || customizations.length === 0) return "";
 
   const items = customizations.map((c) => {
-    const priceStr = c.price > 0 ? ` (+$${c.price.toFixed(2)})` : "";
+    const priceStr = c.price > 0 ? ` (+${formatMoney(c.price)})` : "";
     return `${c.option}${priceStr}`;
   });
 
@@ -170,7 +170,7 @@ function updateCart() {
             <span class="qty-value">${item.quantity || 1}</span>
             <button type="button" class="qty-btn" onclick="changeCartQty(${idx}, 1)" aria-label="Increase quantity">+</button>
           </div>
-          <div class="order-item-price">$${(item.price || 0).toFixed(2)}</div>
+          <div class="order-item-price">${formatMoney(item.price)}</div>
         </div>
         <div class="order-item-actions">
           <button type="button" class="btn btn-edit btn-small" onclick="editCartItem(${idx})">Size</button>
@@ -266,7 +266,7 @@ async function editCartItem(index) {
       <label class="size-option ${checked ? "selected" : ""}">
         <input type="radio" name="editSize" value="${size}" data-price="${price}" ${checked}>
         <span class="size-label">${size}</span>
-        <span class="size-price">$${price.toFixed(2)}</span>
+        <span class="size-price">${formatMoney(price)}</span>
       </label>
     `;
     })
@@ -416,6 +416,9 @@ function handleFulfillmentChange() {
 }
 
 // ========== SHIPPING CALCULATION ==========
+// The shipping the customer's ZIP code costs, kept as a number; the page only shows it.
+let shippingQuote = 0;
+
 function calculateShipping() {
   const zipCode = document.getElementById("shippingZip").value;
   let shippingCost = 0;
@@ -435,7 +438,8 @@ function calculateShipping() {
     }
   }
 
-  document.getElementById("shippingCost").textContent = `$${shippingCost.toFixed(2)}`;
+  shippingQuote = shippingCost;
+  document.getElementById("shippingCost").textContent = formatMoney(shippingCost);
   calculateTotals();
 }
 
@@ -448,6 +452,17 @@ function itemDeposits(items) {
   );
 }
 
+// ========== ORDER TOTALS ==========
+// What the order comes to: the items, shipping when it ships, half of that as the deposit plus each item's own,
+// and the balance left. Every total the page shows or sends is read from here.
+function orderTotals(fulfillment) {
+  const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+  const shipping = fulfillment === "Shipping" ? shippingQuote : 0;
+  const total = subtotal + shipping;
+  const deposit = total * 0.5 + itemDeposits(cart);
+  return { subtotal, shipping, total, deposit, balance: total - deposit };
+}
+
 // ========== CALCULATE TOTALS ==========
 function calculateTotals() {
   const subtotalEl = document.getElementById("summarySubtotal");
@@ -456,49 +471,28 @@ function calculateTotals() {
   const depositEl = document.getElementById("summaryDeposit");
   const balanceEl = document.getElementById("summaryBalance");
   const fulfillmentInput = document.querySelector('input[name="fulfillment_method"]:checked');
-  const shippingCostEl = document.getElementById("shippingCost");
 
   // If we're not on the checkout page, silently exit
-  if (
-    !subtotalEl ||
-    !shippingEl ||
-    !totalEl ||
-    !depositEl ||
-    !balanceEl ||
-    !fulfillmentInput ||
-    !shippingCostEl
-  ) {
+  if (!subtotalEl || !shippingEl || !totalEl || !depositEl || !balanceEl || !fulfillmentInput) {
     return;
   }
 
-  let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+  const { subtotal, shipping, total, deposit, balance } = orderTotals(fulfillmentInput.value);
 
-  let shippingCost = 0;
-  if (fulfillmentInput.value === "Shipping") {
-    const shippingCostText = shippingCostEl.textContent;
-    shippingCost = Number.parseFloat(shippingCostText.replace("$", "")) || 0;
-  }
-
-  const total = subtotal + shippingCost;
-  const baseDeposit = total * 0.5;
-  const additionalDeposit = itemDeposits(cart);
-  const deposit = baseDeposit + additionalDeposit;
-  const balance = total - deposit;
-
-  subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
-  shippingEl.textContent = `$${shippingCost.toFixed(2)}`;
-  totalEl.textContent = `$${total.toFixed(2)}`;
-  depositEl.textContent = `$${deposit.toFixed(2)}`;
-  balanceEl.textContent = `$${balance.toFixed(2)}`;
+  subtotalEl.textContent = formatMoney(subtotal);
+  shippingEl.textContent = formatMoney(shipping);
+  totalEl.textContent = formatMoney(total);
+  depositEl.textContent = formatMoney(deposit);
+  balanceEl.textContent = formatMoney(balance);
 
   // Update deposit display if present
   const depositDisplay = document.getElementById("depositDisplayAmount");
   if (depositDisplay) {
-    depositDisplay.textContent = `$${deposit.toFixed(2)}`;
+    depositDisplay.textContent = formatMoney(deposit);
   }
   const balanceDisplay = document.getElementById("balanceDisplayAmount");
   if (balanceDisplay) {
-    balanceDisplay.textContent = `$${balance.toFixed(2)}`;
+    balanceDisplay.textContent = formatMoney(balance);
   }
 
   const orderSummaryInput = document.getElementById("orderSummary");
@@ -506,12 +500,12 @@ function calculateTotals() {
     const orderDetails = cart
       .map(
         (item) =>
-          `${item.quantity}x ${item.name} - ${item.size}${item.flavor === "Standard" ? "" : " - " + item.flavor}${item.glutenFree ? " [GF]" : ""}${item.sugarFree ? " [SF]" : ""}${item.giftWrap ? " [Gift Wrap]" : ""}: $${item.price.toFixed(2)}`
+          `${item.quantity}x ${item.name} - ${item.size}${item.flavor === "Standard" ? "" : " - " + item.flavor}${item.glutenFree ? " [GF]" : ""}${item.sugarFree ? " [SF]" : ""}${item.giftWrap ? " [Gift Wrap]" : ""}: ${formatMoney(item.price)}`
       )
       .join("\n");
     orderSummaryInput.value =
       orderDetails +
-      `\n\nTotal: $${total.toFixed(2)}\nDeposit Due: $${deposit.toFixed(2)}\nBalance Due at Pickup: $${balance.toFixed(2)}`;
+      `\n\nTotal: ${formatMoney(total)}\nDeposit Due: ${formatMoney(deposit)}\nBalance Due at Pickup: ${formatMoney(balance)}`;
   }
 }
 
@@ -590,7 +584,7 @@ function buildOrderDetailsSection() {
     if (item.glutenFree) summary += " [GF]";
     if (item.sugarFree) summary += " [SF]";
     if (item.giftWrap) summary += " [Gift Wrap]";
-    summary += `: $${item.price.toFixed(2)}\n`;
+    summary += `: ${formatMoney(item.price)}\n`;
   }
   return summary + `\n`;
 }
@@ -621,24 +615,14 @@ function buildPaymentSection() {
 
 function buildTotalsSection() {
   const fulfillment = document.querySelector('input[name="fulfillment_method"]:checked').value;
-  let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-  let shippingCost = 0;
-  if (fulfillment === "Shipping") {
-    const shippingCostText = document.getElementById("shippingCost").textContent;
-    shippingCost = Number.parseFloat(shippingCostText.replace("$", "")) || 0;
-  }
-  const total = subtotal + shippingCost;
-  const baseDeposit = total * 0.5;
-  const additionalDeposit = itemDeposits(cart);
-  const deposit = baseDeposit + additionalDeposit;
-  const balance = total - deposit;
+  const { subtotal, shipping, total, deposit, balance } = orderTotals(fulfillment);
 
   let summary = `=== TOTALS ===\n`;
-  summary += `Subtotal: $${subtotal.toFixed(2)}\n`;
-  if (shippingCost > 0) summary += `Shipping: $${shippingCost.toFixed(2)}\n`;
-  summary += `Total: $${total.toFixed(2)}\n`;
-  summary += `Deposit Due: $${deposit.toFixed(2)}\n`;
-  summary += `Balance Due at ${fulfillment === "Pickup" ? "Pickup" : "Delivery"}: $${balance.toFixed(2)}\n`;
+  summary += `Subtotal: ${formatMoney(subtotal)}\n`;
+  if (shipping > 0) summary += `Shipping: ${formatMoney(shipping)}\n`;
+  summary += `Total: ${formatMoney(total)}\n`;
+  summary += `Deposit Due: ${formatMoney(deposit)}\n`;
+  summary += `Balance Due at ${fulfillment === "Pickup" ? "Pickup" : "Delivery"}: ${formatMoney(balance)}\n`;
   return summary;
 }
 
@@ -646,6 +630,8 @@ function buildTotalsSection() {
 function resetFormComplete() {
   document.getElementById("orderForm").reset();
   cart = [];
+  shippingQuote = 0;
+  document.getElementById("shippingCost").textContent = formatMoney(0);
   updateCart();
   document.getElementById("pickupDate").value = "";
   document.getElementById("pickupTime").value = "";
@@ -711,10 +697,13 @@ document.addEventListener("DOMContentLoaded", function () {
   const maxDate = new Date(today);
   maxDate.setDate(today.getDate() + 14);
 
+  // A date input reads YYYY-MM-DD, the customer's own day: "en-CA" writes it that way in local time, where
+  // toISOString would write the day in UTC, a day ahead every evening.
+  const localDay = (date) => date.toLocaleDateString("en-CA");
   const pickupDateInput = document.getElementById("pickupDate");
   if (pickupDateInput) {
-    pickupDateInput.min = minDate.toISOString().split("T")[0];
-    pickupDateInput.max = maxDate.toISOString().split("T")[0];
+    pickupDateInput.min = localDay(minDate);
+    pickupDateInput.max = localDay(maxDate);
     // Set default to min date
     pickupDateInput.value = pickupDateInput.min;
   }

@@ -140,6 +140,17 @@ function getSizePrices(product) {
   return sizes.map((size) => ({ size, price: getPrice(product, size) }));
 }
 
+const MONEY = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+/**
+ * An amount as the site writes money: $1,234.50.
+ * @param {number} amount - Dollars
+ * @returns {string} - The amount in US dollars, with cents
+ */
+function formatMoney(amount) {
+  return MONEY.format(amount || 0);
+}
+
 /**
  * Gets display name for a size (uses original if available)
  * @param {Object} product - Normalized product object
@@ -166,6 +177,7 @@ globalThis.DataNormalizer = {
   normalizeProductData,
   getPrice,
   getSizePrices,
+  formatMoney,
   getSizeDisplayName,
 };
 
@@ -173,5 +185,6 @@ globalThis.DataNormalizer = {
 globalThis.normalizeProductData = normalizeProductData;
 globalThis.getPrice = getPrice;
 globalThis.getSizePrices = getSizePrices;
+globalThis.formatMoney = formatMoney;
 globalThis.normalizeKey = normalizeKey;
 globalThis.getSizeDisplayName = getSizeDisplayName;

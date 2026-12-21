@@ -180,8 +180,8 @@ function createCard(product, isTop) {
   const prices = getPrices(product);
   const priceDisplay =
     prices.min === prices.max
-      ? `$${prices.min.toFixed(2)}`
-      : `<span class="from">from</span> $${prices.min.toFixed(2)}`;
+      ? formatMoney(prices.min)
+      : `<span class="from">from</span> ${formatMoney(prices.min)}`;
 
   // Build badges
   let badges = "";
@@ -417,7 +417,7 @@ function updateCartDisplay() {
   const itemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   if (countEl) countEl.textContent = itemCount;
-  if (totalEl) totalEl.textContent = `$${cartTotal.toFixed(2)}`;
+  if (totalEl) totalEl.textContent = formatMoney(cartTotal);
 }
 
 // ========== UI HELPERS ==========
@@ -480,7 +480,7 @@ function showSizePicker(product) {
       ([size, price]) => `
     <button class="size-option" onclick="selectSize('${size}', ${price})">
       <span class="size-name">${formatSizeLabel(size)}</span>
-      <span class="size-price">$${price.toFixed(2)}</span>
+      <span class="size-price">${formatMoney(price)}</span>
     </button>
   `
     )
@@ -520,18 +520,14 @@ function selectSize(size, price) {
   completeAddToCart(product, size, price);
 }
 
-function completeAddToCart(product, size, price, customization = null) {
+function completeAddToCart(product, size, price) {
   pendingProduct = null;
 
   // Close modal
   document.getElementById("sizePicker").classList.add("hidden");
 
-  // Add to cart with selected size
-  if (customization) {
-    addToCartWithCustomization(product, size, price, customization);
-  } else {
-    addToCart(product, size, price);
-  }
+  // Add to cart with selected size (a chosen flavor goes through finishCustomizationPicker instead)
+  addToCart(product, size, price);
 
   // Now animate the card away
   if (currentCard) {
@@ -616,7 +612,7 @@ function showCustomizationPicker(product) {
   optionsGrid.innerHTML = options
     .map((opt) => {
       const isDefault = opt.default;
-      const priceNote = opt.price > 0 ? ` (+$${opt.price.toFixed(2)})` : "";
+      const priceNote = opt.price > 0 ? ` (+${formatMoney(opt.price)})` : "";
       return `
       <button type="button" 
               class="custom-option-btn ${isDefault ? "selected" : ""}" 
@@ -852,11 +848,11 @@ function showBoxSizePicker() {
   optionsGrid.innerHTML = `
     <button type="button" class="box-size-btn" data-size="Half Dozen">
       <span class="option-name">Half Dozen (6 cookies)</span>
-      <span class="option-price">$${tierPrices["Half Dozen"].toFixed(2)}</span>
+      <span class="option-price">${formatMoney(tierPrices["Half Dozen"])}</span>
     </button>
     <button type="button" class="box-size-btn" data-size="Dozen">
       <span class="option-name">Dozen (12 cookies)</span>
-      <span class="option-price">$${tierPrices["Dozen"].toFixed(2)}</span>
+      <span class="option-price">${formatMoney(tierPrices["Dozen"])}</span>
     </button>
   `;
 

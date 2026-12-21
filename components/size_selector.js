@@ -115,7 +115,7 @@ function renderSizePills(product, options = {}) {
     // Price
     const priceLabel = document.createElement("span");
     priceLabel.className = "size-price";
-    priceLabel.textContent = `$${price.toFixed(2)}`;
+    priceLabel.textContent = formatMoney(price);
 
     labelContent.appendChild(sizeLabel);
     labelContent.appendChild(priceLabel);

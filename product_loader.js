@@ -152,10 +152,6 @@ function toggleQuickFilter(btn) {
   filterAndDisplay();
 }
 
-function getCurrentCategory() {
-  return activeFilters.category;
-}
-
 // ========== FLAT PRODUCT GRID ==========
 function displayProducts(products) {
   console.log("Displaying products:", products.length);
@@ -256,84 +252,8 @@ function createProductCardMobile(item) {
   const priceDiv = document.createElement("p");
   priceDiv.className = "product-price";
   const defaultPrice = getDefaultPrice(item);
-  priceDiv.textContent = `from $${defaultPrice.toFixed(2)}`;
+  priceDiv.textContent = `from ${formatMoney(defaultPrice)}`;
   info.appendChild(priceDiv);
-
-  card.appendChild(info);
-  return card;
-}
-
-function pluralizeCategoryName(category) {
-  const pluralMap = {
-    Cookie: "Cookies",
-    Bread: "Breads",
-    Brownie: "Brownies",
-    Cake: "Cakes",
-    Candy: "Candies",
-    Muffin: "Muffins",
-    Pastry: "Pastries",
-    Pie: "Pies",
-  };
-  return pluralMap[category] || category;
-}
-
-// Legacy functions kept for compatibility but no longer used
-function createProductThumbnail(item, index) {
-  // Redirects to new card format
-  return createProductCardMobile(item);
-}
-
-function createProductCard(item, index) {
-  const defaultPrice = getDefaultPrice(item);
-
-  const card = document.createElement("div");
-  card.className = "product-grid-card";
-  // Use findIndex with uuid to avoid reference mismatch from normalized data
-  card.onclick = () =>
-    openProductModal(menuItems.findIndex((m) => m.uuid === item.uuid || m.name === item.name));
-
-  const imgWrap = document.createElement("div");
-  imgWrap.className = "product-image";
-  if (item.image) {
-    const img = document.createElement("img");
-    // Normalize path separators for web
-    img.src = item.image.replaceAll("\\", "/");
-    img.alt = item.name || "Product Image";
-    img.loading = "lazy";
-    imgWrap.appendChild(img);
-  } else {
-    imgWrap.innerHTML = '<div class="image-placeholder">Image Coming Soon</div>';
-  }
-  card.appendChild(imgWrap);
-
-  const info = document.createElement("div");
-  info.className = "product-info";
-
-  const nameDiv = document.createElement("div");
-  nameDiv.className = "product-name";
-  nameDiv.textContent = item.name;
-  info.appendChild(nameDiv);
-
-  const priceDiv = document.createElement("div");
-  priceDiv.className = "product-price";
-  priceDiv.textContent = `from $${defaultPrice.toFixed(2)}`;
-  info.appendChild(priceDiv);
-
-  const badges = document.createElement("div");
-  badges.className = "dietary-badges";
-  if (item.canGlutenfree) {
-    const gfBadge = document.createElement("span");
-    gfBadge.className = "badge gluten-free";
-    gfBadge.textContent = "🌾 CAN BE GF";
-    badges.appendChild(gfBadge);
-  }
-  if (item.canSugarfree) {
-    const sfBadge = document.createElement("span");
-    sfBadge.className = "badge sugar-free";
-    sfBadge.textContent = "🍬 CAN BE SF";
-    badges.appendChild(sfBadge);
-  }
-  info.appendChild(badges);
 
   card.appendChild(info);
   return card;
@@ -391,19 +311,6 @@ function applyQuickFilters(items, gf, sf, ship) {
   });
 }
 
-function sortProducts(items, sortBy) {
-  const sorted = items.slice();
-  sorted.sort((a, b) => {
-    if (sortBy === "name") return a.name.localeCompare(b.name);
-    const priceA = getDefaultPrice(a);
-    const priceB = getDefaultPrice(b);
-    if (sortBy === "price-low") return priceA - priceB;
-    if (sortBy === "price-high") return priceB - priceA;
-    return 0;
-  });
-  return sorted;
-}
-
 function filterAndDisplay() {
   let filtered = menuItems.slice();
 
@@ -425,42 +332,18 @@ function filterAndDisplay() {
 // Removed as replaced with badges and filters
 
 // ========== MODAL FUNCTIONS ==========
-function setupModalAccessibility(modal, modalContent) {
-  const nameEl = modalContent.querySelector(".product-name");
-  if (nameEl) nameEl.id = "modalTitle";
-
-  setTimeout(() => {
-    const first = modalContent.querySelector("button, [href], input, select, textarea");
-    (first || modal).focus();
-  }, 0);
-}
-
-function createModalKeyHandler(modal, modalContent) {
-  return (e) => {
-    if (e.key === "Escape") {
-      closeProductModal();
-      return;
-    }
-    if (e.key === "Tab") {
-      handleModalTabKey(e, modalContent);
-    }
-  };
-}
-
-function handleModalTabKey(e, modalContent) {
-  const focusable = Array.from(
-    modalContent.querySelectorAll("button, [href], input, select, textarea")
-  );
-  if (!focusable.length) return;
-
-  const idx = focusable.indexOf(document.activeElement);
-  if (e.shiftKey && idx === 0) {
-    e.preventDefault();
-    focusable.at(-1).focus();
-  } else if (!e.shiftKey && idx === focusable.length - 1) {
-    e.preventDefault();
-    focusable[0].focus();
-  }
+// The product pop-up is a <dialog> opened with showModal(): the browser moves focus into it, keeps Tab inside it,
+// and closes it on Escape. Set up once: a click on its backdrop closes it, and however it closes, Escape included,
+// it is cleared.
+const productModal = document.getElementById("productModal");
+const clearProductModal = () => {
+  document.getElementById("modalContent").innerHTML = "";
+};
+if (productModal) {
+  productModal.addEventListener("click", (e) => {
+    if (e.target === productModal) closeProductModal();
+  });
+  productModal.addEventListener("close", clearProductModal);
 }
 
 function openProductModal(index) {
@@ -485,55 +368,16 @@ function openProductModal(index) {
     modalImg.src = modalImg.dataset.src;
   }
 
-  const modal = document.getElementById("productModal");
-  modal.addEventListener("click", handleBackdropClick);
+  // The dialog is labelled by the product's name (aria-labelledby="modalTitle")
+  const nameEl = modalContent.querySelector(".product-name");
+  if (nameEl) nameEl.id = "modalTitle";
 
-  setupModalAccessibility(modal, modalContent);
-
-  const keyHandler = createModalKeyHandler(modal, modalContent);
-  modal.addEventListener("keydown", keyHandler);
-  modal._keyHandler = keyHandler;
-  modal.showModal();
+  productModal.showModal();
 }
 
 function closeProductModal() {
-  const modal = document.getElementById("productModal");
-  modal.removeEventListener("click", handleBackdropClick);
-  if (modal._keyHandler) {
-    modal.removeEventListener("keydown", modal._keyHandler);
-    delete modal._keyHandler;
-  }
-  modal.close();
-  document.getElementById("modalContent").innerHTML = "";
-}
-
-function handleBackdropClick(e) {
-  if (e.target === this) closeProductModal();
-}
-
-function stopModalPropagation(e) {
-  e.stopPropagation();
-}
-
-function createModalImage(item) {
-  let html = '<div class="product-image">';
-  if (item.image) {
-    // Normalize path separators for web
-    const imagePath = item.image.replaceAll("\\", "/");
-    html += `<img src="${imagePath}" alt="${item.name || "Product Image"}" loading="lazy">`;
-  } else {
-    html += '<div class="image-placeholder">Image Coming Soon</div>';
-  }
-  html += "</div>";
-  return html;
-}
-
-function createModalHeader(item, defaultPrice) {
-  let html = '<div class="product-header">';
-  html += `<div class="product-name">${item.name}</div>`;
-  html += `<div class="product-price">Starting at $${defaultPrice.toFixed(2)}</div>`;
-  html += "</div>";
-  return html;
+  productModal.close();
+  clearProductModal();
 }
 
 function createModalBadges(item) {
@@ -571,7 +415,7 @@ function createAllergenWarnings(item) {
 function createDepositMessage(item) {
   if (!item.hasDeposit || !item.depositAmount) return "";
   let html = '<div class="deposit-message">';
-  html += `<span class="deposit-icon">🍽️</span> Includes $${item.depositAmount.toFixed(2)} refundable dish deposit`;
+  html += `<span class="deposit-icon">🍽️</span> Includes ${formatMoney(item.depositAmount)} refundable dish deposit`;
   html += "</div>";
   return html;
 }
@@ -656,7 +500,7 @@ function createSpecialOptions(item) {
 
 // Helper to create a single option button HTML
 function createOptionButton(option, groupId, isActive) {
-  const priceText = option.price > 0 ? `+$${option.price.toFixed(2)}` : "Included";
+  const priceText = option.price > 0 ? `+${formatMoney(option.price)}` : "Included";
   const activeClass = isActive ? " active" : "";
   const icon = getOptionIcon(option.name);
 
@@ -838,7 +682,7 @@ function createModalContent(item, index) {
   html += '<div class="price-sticky">';
   html += '<div class="price-breakdown">';
   html += "<span>Base Price:</span>";
-  html += `<span class="base-price">$${defaultPrice.toFixed(2)}</span>`;
+  html += `<span class="base-price">${formatMoney(defaultPrice)}</span>`;
   html += "</div>";
   html += '<div class="price-breakdown">';
   html += "<span>Customizations:</span>";
@@ -846,9 +690,9 @@ function createModalContent(item, index) {
   html += "</div>";
   html += '<div class="price-total">';
   html += "<span>Total:</span>";
-  html += `<span class="total-amount">$${defaultPrice.toFixed(2)}</span>`;
+  html += `<span class="total-amount">${formatMoney(defaultPrice)}</span>`;
   html += "</div>";
-  html += `<button class="add-to-cart-btn-large" onclick="addToCart(${index})">Add to Cart $${defaultPrice.toFixed(2)}</button>`;
+  html += `<button class="add-to-cart-btn-large" onclick="addToCart(${index})">Add to Cart ${formatMoney(defaultPrice)}</button>`;
   html += "</div>";
 
   html += "</div>"; // Close product-customizer
@@ -902,10 +746,11 @@ function updatePriceInModal() {
   const total = basePrice + customizationTotal;
 
   // Update displays
-  if (basePriceDisplay) basePriceDisplay.textContent = `$${basePrice.toFixed(2)}`;
-  if (customizationDisplay) customizationDisplay.textContent = `+$${customizationTotal.toFixed(2)}`;
-  if (totalDisplay) totalDisplay.textContent = `$${total.toFixed(2)}`;
-  if (addToCartBtn) addToCartBtn.textContent = `Add to Cart $${total.toFixed(2)}`;
+  if (basePriceDisplay) basePriceDisplay.textContent = formatMoney(basePrice);
+  if (customizationDisplay)
+    customizationDisplay.textContent = `+${formatMoney(customizationTotal)}`;
+  if (totalDisplay) totalDisplay.textContent = formatMoney(total);
+  if (addToCartBtn) addToCartBtn.textContent = `Add to Cart ${formatMoney(total)}`;
 }
 
 function updateDietaryOptionsInModal() {
