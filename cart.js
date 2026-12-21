@@ -151,7 +151,7 @@ function updateCart() {
         <div class="order-item-details">
           <div>
             <div class="order-item-name">${item.name || "Unknown Item"}</div>
-            <div class="order-item-specs">${item.size || ""}${item.flavor === "Standard" ? "" : ` - ${item.flavor || ""}`}${item.glutenFree ? " [GF]" : ""}${item.sugarFree ? " [SF]" : ""}${item.giftWrap ? " 🎁 [Gift Wrap]" : ""}${formatCustomizations(item.customizations)}</div>
+            <div class="order-item-specs">${item.size || ""}${item.flavor === "Standard" ? "" : ` - ${item.flavor || ""}`}${item.glutenFree ? " [GF]" : ""}${item.sugarFree ? " [SF]" : ""}${item.giftWrap ? " [Gift Wrap]" : ""}${formatCustomizations(item.customizations)}</div>
           </div>
           <div class="order-item-qty">
             <button type="button" class="qty-btn" onclick="changeCartQty(${idx}, -1)" aria-label="Decrease quantity">−</button>
@@ -633,14 +633,14 @@ function resetFormComplete() {
 // ========== ALERTS ==========
 function showError(message) {
   const alert = document.getElementById("errorAlert");
-  alert.textContent = "❌ " + message;
+  alert.textContent = message;
   alert.classList.add("visible");
   setTimeout(() => alert.classList.remove("visible"), 5000);
 }
 
 function showSuccess(message) {
   const alert = document.getElementById("successAlert");
-  alert.textContent = "✅ " + message;
+  alert.textContent = message;
   alert.classList.add("visible");
   setTimeout(() => alert.classList.remove("visible"), 3000);
 }

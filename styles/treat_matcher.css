@@ -12,7 +12,15 @@
 body {
   margin: 0;
   padding: 0;
-  font-family: var(--font-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  font-family: var(
+    --font-ui,
+    "Quicksand",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif
+  );
   background: linear-gradient(135deg, #faf7f2 0%, #f5ede0 100%);
   min-height: 100vh;
   overflow: hidden;
@@ -882,4 +890,11 @@ body {
 .badge.custom {
   background: #e8f5e9;
   color: #2e7d32;
+}
+/* ========== ICONS (scripts/icons.js) ========== */
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+  vertical-align: -0.2em;
 }

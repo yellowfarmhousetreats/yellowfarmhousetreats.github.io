@@ -30,8 +30,8 @@
     />
     <!-- SnapWidget for Instagram -->
     <script src="https://snapwidget.com/js/snapwidget.js"></script>
-    <link rel="stylesheet" href="styles.min.css?v=1.0.0.116954" />
-    <link rel="stylesheet" href="styles/box_builder.css?v=1.0.0.733650" />
+    <link rel="stylesheet" href="styles.min.css?v=1.0.0.847336" />
+    <link rel="stylesheet" href="styles/box_builder.css?v=1.0.0.828727" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -56,7 +56,7 @@
       <header class="sticky-header">
         <div class="nav-container">
           <a href="tel:+18057094686" class="phone-btn" aria-label="Call Yellow Farmhouse Treats">
-            📞
+            <i data-icon="phone"></i>
             <span class="phone-text">Call</span>
           </a>
           <div class="brand-wrapper">
@@ -71,15 +71,19 @@
             />
           </div>
           <a href="cart.html" class="cart-icon" aria-label="View cart and checkout">
-            🛒
+            <i data-icon="cart"></i>
             <span class="cart-badge" id="cartBadge" aria-live="polite" aria-label="Items in cart"
               >0</span
             >
           </a>
         </div>
         <div class="dietary-info-banner">
-          <div class="info-item">⚠️ All items made in a kitchen that processes nuts</div>
-          <div class="info-item">✨ Gluten-Free & Sugar-Free options available</div>
+          <div class="info-item">
+            <i data-icon="info"></i> All items made in a kitchen that processes nuts
+          </div>
+          <div class="info-item">
+            <i data-icon="wheat"></i> Gluten-Free & Sugar-Free options available
+          </div>
         </div>
       </header>
       <!-- ========== INSTAGRAM FEED - SHOWCASED UNDER HEADER ========== -->
@@ -100,7 +104,7 @@
             <a href="https://instagram.com/yellowfarmhousetreats" target="_blank" rel="noopener"
               >@yellowfarmhousetreats</a
             >
-            for daily updates and behind-the-scenes content! 🌻
+            for daily updates and behind-the-scenes content!
           </p>
         </div>
       </div>
@@ -123,12 +127,12 @@
           <!-- TREAT MATCHER AND BUILD-A-BOX (components/box_builder.js) -->
           <div class="matcher-promo promo-pair">
             <a href="/matcher.html" class="matcher-link">
-              <span class="matcher-icon">💕</span>
+              <span class="matcher-icon"><i data-icon="heart"></i></span>
               <span>Not sure? Try our <strong>Treat Matcher!</strong></span>
               <span class="matcher-arrow">→</span>
             </a>
             <button type="button" class="matcher-link" onclick="openShopBoxBuilder()">
-              <span class="matcher-icon">🍪</span>
+              <span class="matcher-icon"><i data-icon="cookie"></i></span>
               <span>Mix your own: <strong>Build a Cookie Box!</strong></span>
               <span class="matcher-arrow">→</span>
             </button>
@@ -144,15 +148,15 @@
           <!-- QUICK DIETARY/SHIPPING FILTERS -->
           <div class="quick-filters" id="quickFilters">
             <button class="filter-toggle" data-filter="gf" onclick="toggleQuickFilter(this)">
-              <span class="filter-icon">🌾</span>
+              <span class="filter-icon"><i data-icon="wheat"></i></span>
               <span>Gluten-Free</span>
             </button>
             <button class="filter-toggle" data-filter="sf" onclick="toggleQuickFilter(this)">
-              <span class="filter-icon">🍬</span>
+              <span class="filter-icon"><i data-icon="candy"></i></span>
               <span>Sugar-Free</span>
             </button>
             <button class="filter-toggle" data-filter="ship" onclick="toggleQuickFilter(this)">
-              <span class="filter-icon">📦</span>
+              <span class="filter-icon"><i data-icon="truck"></i></span>
               <span>Shippable</span>
             </button>
           </div>
@@ -222,13 +226,14 @@
     </div>
 
     <!-- Load component scripts before product_loader -->
+    <script src="scripts/icons.js?v=1.0.0.704971"></script>
     <script src="scripts/data_normalizer.js?v=1.0.0.602674"></script>
     <script src="scripts/cart_store.js?v=1.0.0.430801"></script>
     <script src="components/size_selector.js?v=1.0.0.969581"></script>
     <script src="components/visual_category_nav.js?v=1.0.0.969581"></script>
     <script src="components/box_builder.js?v=1.0.0.953691"></script>
-    <script src="product_loader.min.js?v=1.0.0.116954"></script>
-    <script src="cart.min.js?v=1.0.0.116954"></script>
+    <script src="product_loader.min.js?v=1.0.0.847336"></script>
+    <script src="cart.min.js?v=1.0.0.847336"></script>
 
     <!-- Navigation JavaScript -->
     <script>

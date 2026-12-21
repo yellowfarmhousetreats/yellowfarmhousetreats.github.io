@@ -132,7 +132,7 @@ function createCard(product, isTop) {
     card.classList.add("build-box-card");
     card.innerHTML = `
       <div class="card-image-wrapper build-box-image">
-        <div class="build-box-icon">🍪📦</div>
+        <div class="build-box-icon">${icon("box")}</div>
         <div class="swipe-indicator like">LET'S BUILD!</div>
         <div class="swipe-indicator pass">SKIP</div>
       </div>
@@ -142,8 +142,8 @@ function createCard(product, isTop) {
         <p class="card-description">${product.dietaryNotes || ""}</p>
         <div class="card-price"><span class="from">from</span> ${formatMoney(boxFromPrice(products.filter((p) => !p.isBuildBox)))}</div>
         <div class="card-badges">
-          <span class="badge ship">📦 Shippable</span>
-          <span class="badge custom">✨ Custom</span>
+          <span class="badge ship">${icon("truck")} Shippable</span>
+          <span class="badge custom">${icon("sparkle")} Custom</span>
         </div>
       </div>
     `;
@@ -161,7 +161,7 @@ function createCard(product, isTop) {
   let badges = "";
   if (product.canGlutenfree) badges += '<span class="badge gf">GF Available</span>';
   if (product.canSugarfree) badges += '<span class="badge sf">SF Available</span>';
-  if (product.canShip) badges += '<span class="badge ship">📦 Shippable</span>';
+  if (product.canShip) badges += `<span class="badge ship">${icon("truck")} Shippable</span>`;
 
   card.innerHTML = `
     <div class="card-image-wrapper">

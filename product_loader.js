@@ -87,17 +87,17 @@ function generateCategoryChips(products) {
     total++;
   }
 
-  // Category order with emojis
+  // Category order
   const categoryConfig = [
-    { key: "all", label: "All", emoji: "", count: total },
-    { key: "Cookie", label: "Cookies", emoji: "🍪", count: categoryCounts["Cookie"] || 0 },
-    { key: "Cake", label: "Cakes", emoji: "🎂", count: categoryCounts["Cake"] || 0 },
-    { key: "Pie", label: "Pies", emoji: "🥧", count: categoryCounts["Pie"] || 0 },
-    { key: "Candy", label: "Candy", emoji: "🍬", count: categoryCounts["Candy"] || 0 },
-    { key: "Bread", label: "Bread", emoji: "🍞", count: categoryCounts["Bread"] || 0 },
-    { key: "Brownie", label: "Brownies", emoji: "🟫", count: categoryCounts["Brownie"] || 0 },
-    { key: "Muffin", label: "Muffins", emoji: "🧁", count: categoryCounts["Muffin"] || 0 },
-    { key: "Pastry", label: "Pastries", emoji: "🥐", count: categoryCounts["Pastry"] || 0 },
+    { key: "all", label: "All", count: total },
+    { key: "Cookie", label: "Cookies", count: categoryCounts["Cookie"] || 0 },
+    { key: "Cake", label: "Cakes", count: categoryCounts["Cake"] || 0 },
+    { key: "Pie", label: "Pies", count: categoryCounts["Pie"] || 0 },
+    { key: "Candy", label: "Candy", count: categoryCounts["Candy"] || 0 },
+    { key: "Bread", label: "Bread", count: categoryCounts["Bread"] || 0 },
+    { key: "Brownie", label: "Brownies", count: categoryCounts["Brownie"] || 0 },
+    { key: "Muffin", label: "Muffins", count: categoryCounts["Muffin"] || 0 },
+    { key: "Pastry", label: "Pastries", count: categoryCounts["Pastry"] || 0 },
   ];
 
   container.innerHTML = "";
@@ -108,7 +108,7 @@ function generateCategoryChips(products) {
     const chip = document.createElement("button");
     chip.className = "category-chip" + (cat.key === "all" ? " active" : "");
     chip.dataset.category = cat.key;
-    chip.innerHTML = `${cat.emoji ? cat.emoji + " " : ""}${cat.label} <span class="count">${cat.count}</span>`;
+    chip.innerHTML = `${cat.label} <span class="count">${cat.count}</span>`;
     chip.onclick = () => selectCategory(cat.key);
     container.appendChild(chip);
   }
@@ -238,7 +238,7 @@ function createProductCardMobile(item) {
   if (item.canShip) {
     const shipBadge = document.createElement("span");
     shipBadge.className = "badge-ship";
-    shipBadge.textContent = "📦";
+    shipBadge.innerHTML = icon("truck");
     shipBadge.title = "Shippable";
     badges.appendChild(shipBadge);
   }
@@ -422,7 +422,7 @@ function createModalBadges(item) {
     html += '<span class="badge sugar-free">Can be Sugar Free</span>';
   }
   if (item.canShip) {
-    html += '<span class="badge shippable">📦 Shippable</span>';
+    html += `<span class="badge shippable">${icon("truck")} Shippable</span>`;
   }
   html += "</div>";
   return html;
@@ -439,7 +439,7 @@ function createDietaryNotes(item) {
 function createDepositMessage(item) {
   if (!item.hasDeposit || !item.depositAmount) return "";
   let html = '<div class="deposit-message">';
-  html += `<span class="deposit-icon">🍽️</span> Includes ${formatMoney(item.depositAmount)} refundable dish deposit`;
+  html += `<span class="deposit-icon">${icon("plate")}</span> Includes ${formatMoney(item.depositAmount)} refundable dish deposit`;
   html += "</div>";
   return html;
 }
@@ -516,7 +516,7 @@ function createSpecialOptions(item) {
       '<label class="checkbox-label"><input type="checkbox" id="modal-sf" class="dietary-checkbox"> Sugar Free</label>';
   }
   if (item.canGiftWrap) {
-    html += `<label class="checkbox-label"><input type="checkbox" id="modal-gift" class="gift-checkbox" onchange="updatePriceInModal()"> 🎁 Gift Wrap (Mason Jar) +$${item.giftWrapPrice}</label>`;
+    html += `<label class="checkbox-label"><input type="checkbox" id="modal-gift" class="gift-checkbox" onchange="updatePriceInModal()"> Gift Wrap (Mason Jar) +$${item.giftWrapPrice}</label>`;
   }
   html += "</div>";
   return html;
@@ -526,27 +526,24 @@ function createSpecialOptions(item) {
 function createOptionButton(option, groupId, isActive) {
   const priceText = option.price > 0 ? `+${formatMoney(option.price)}` : "Included";
   const activeClass = isActive ? " active" : "";
-  const icon = getOptionIcon(option.name);
 
   return `<button type="button" class="option-btn${activeClass}" data-option="${option.name}" data-price="${option.price || 0}" data-group="${groupId}">
-    <div class="option-icon">${icon}</div>
     <div class="option-text">
       <span class="option-name">${option.name}</span>
       <span class="option-price">${priceText}</span>
     </div>
-    <div class="option-check">✓</div>
+    <div class="option-check">${icon("check")}</div>
   </button>`;
 }
 
 // Helper to create the "None" option for optional single-select groups
 function createNoneOption(groupId) {
   return `<button type="button" class="option-btn" data-option="none" data-price="0" data-group="${groupId}">
-    <div class="option-icon">⭕</div>
     <div class="option-text">
       <span class="option-name">None</span>
       <span class="option-price">No charge</span>
     </div>
-    <div class="option-check">✓</div>
+    <div class="option-check">${icon("check")}</div>
   </button>`;
 }
 
@@ -584,27 +581,6 @@ function createCustomizations(item) {
 
   html += "</div>";
   return html;
-}
-
-function getOptionIcon(optionName) {
-  const iconMap = {
-    "cream cheese": "🧀",
-    cinnamon: "🌀",
-    sugar: "✨",
-    chocolate: "🍫",
-    vanilla: "🍦",
-    caramel: "🍯",
-    nuts: "🥜",
-    sprinkles: "🎉",
-    frosting: "🎂",
-    glaze: "💧",
-  };
-
-  const lowerName = optionName.toLowerCase();
-  for (const [key, icon] of Object.entries(iconMap)) {
-    if (lowerName.includes(key)) return icon;
-  }
-  return "✨"; // Default icon
 }
 
 function initializeOptionButtons() {

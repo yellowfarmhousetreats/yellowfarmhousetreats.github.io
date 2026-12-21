@@ -8,10 +8,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Merriweather:wght@300;400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Merriweather:wght@300;400;700&family=Quicksand:wght@500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="/styles/treat_matcher.css?v=1.0.0.461685" />
-    <link rel="stylesheet" href="/styles/box_builder.css?v=1.0.0.733650" />
+    <link rel="stylesheet" href="/styles/treat_matcher.css?v=1.0.0.828727" />
+    <link rel="stylesheet" href="/styles/box_builder.css?v=1.0.0.828727" />
   </head>
   <body>
     <!--
@@ -68,13 +68,15 @@ OPUS TASKS:
       <header class="matcher-header">
         <a href="/index.html" class="back-btn">← Back</a>
         <h1>Treat Matcher</h1>
-        <a href="/cart.html" class="cart-btn"> 🛒 <span id="cartCount">0</span> </a>
+        <a href="/cart.html" class="cart-btn" aria-label="Cart"
+          ><i data-icon="cart"></i> <span id="cartCount">0</span></a
+        >
       </header>
 
       <!-- Instructions (hide after first swipe) -->
       <div id="instructions" class="instructions">
         <p>Swipe through our treats!</p>
-        <p>❤️ Right = Add to cart • ✕ Left = Pass</p>
+        <p><i data-icon="heart"></i> Right = Add to cart · <i data-icon="close"></i> Left = Pass</p>
       </div>
 
       <!-- Card stack (populated by JS) -->
@@ -84,8 +86,12 @@ OPUS TASKS:
 
       <!-- Action buttons -->
       <div class="action-buttons">
-        <button id="passBtn" class="action-btn pass-btn" aria-label="Pass">✕</button>
-        <button id="likeBtn" class="action-btn like-btn" aria-label="Add to cart">❤️</button>
+        <button id="passBtn" class="action-btn pass-btn" aria-label="Pass">
+          <i data-icon="close"></i>
+        </button>
+        <button id="likeBtn" class="action-btn like-btn" aria-label="Add to cart">
+          <i data-icon="heart"></i>
+        </button>
       </div>
 
       <!-- Cart total footer -->
@@ -100,7 +106,7 @@ OPUS TASKS:
       <!-- "Added!" overlay animation -->
       <div id="addedOverlay" class="added-overlay hidden">
         <div class="added-content">
-          <span class="added-icon">✓</span>
+          <span class="added-icon"><i data-icon="check"></i></span>
           <span class="added-text">Added to Cart!</span>
         </div>
       </div>
@@ -150,6 +156,8 @@ OPUS TASKS:
         <button onclick="location.reload()" class="restart-btn">Start Over</button>
       </div>
     </div>
+
+    <script src="/scripts/icons.js?v=1.0.0.704971"></script>
 
     <script src="/scripts/data_normalizer.js?v=1.0.0.602674"></script>
 

@@ -22,7 +22,7 @@
     />
     <!-- SnapWidget for Instagram -->
     <script src="https://snapwidget.com/js/snapwidget.js"></script>
-    <link rel="stylesheet" href="styles.min.css?v=1.0.0.116954" />
+    <link rel="stylesheet" href="styles.min.css?v=1.0.0.847336" />
   </head>
   <body>
     <div class="container">
@@ -30,7 +30,7 @@
       <header class="sticky-header">
         <div class="nav-container">
           <a href="tel:+18057094686" class="phone-btn" aria-label="Call us">
-            📞
+            <i data-icon="phone"></i>
             <span class="phone-text">Call</span>
           </a>
           <div class="brand-wrapper">
@@ -45,7 +45,7 @@
             />
           </div>
           <a href="index.html" class="cart-icon" aria-label="Back to products">
-            🛒
+            <i data-icon="cart"></i>
             <span class="cart-badge" id="cartBadge">0</span>
           </a>
         </div>
@@ -76,7 +76,7 @@
 
         <!-- ========== STEP 1: CUSTOMER INFORMATION ========== -->
         <div class="step-container">
-          <div class="section-title">👤 Step 1: Your Information</div>
+          <div class="section-title">Step 1: Your Information</div>
 
           <div class="form-section">
             <div class="form-row">
@@ -135,7 +135,7 @@
 
         <!-- ========== STEP 2: FULFILLMENT METHOD ========== -->
         <div class="step-container">
-          <div class="section-title">🚚 Step 2: How Would You Like Your Order?</div>
+          <div class="section-title">Step 2: How Would You Like Your Order?</div>
 
           <div class="form-section">
             <div class="fulfillment-options">
@@ -170,7 +170,7 @@
             </div>
 
             <div class="fulfillment-note hidden" id="fulfillmentNote">
-              💡 Shipping is only available when ordering Pecan English Toffee.
+              <i data-icon="info"></i> Shipping is available when every item in your order can ship.
             </div>
 
             <!-- PICKUP SECTION -->
@@ -287,7 +287,7 @@
 
         <!-- ========== STEP 3: SPECIAL INSTRUCTIONS ========== -->
         <div class="step-container">
-          <div class="section-title">💬 Step 3: Special Instructions (Optional)</div>
+          <div class="section-title">Step 3: Special Instructions (Optional)</div>
 
           <div class="form-section">
             <div class="form-row full">
@@ -310,7 +310,7 @@
 
         <!-- ========== ORDER SUMMARY ========== -->
         <div class="summary-box">
-          <div class="summary-title">📋 Order Summary</div>
+          <div class="summary-title">Order Summary</div>
 
           <div class="summary-row">
             <span>Subtotal:</span>
@@ -336,7 +336,7 @@
 
         <!-- ========== DEPOSIT INFORMATION ========== -->
         <div id="depositPickupInfo" class="deposit-alert hidden">
-          <strong>🔒 50% Deposit to Secure Your Pickup Appointment</strong>
+          <strong><i data-icon="lock"></i> 50% Deposit to Secure Your Pickup Appointment</strong>
           <p>
             A 50% deposit is required to confirm and secure your pickup appointment. The remaining
             balance is due at the time of pickup.
@@ -355,7 +355,7 @@
 
         <!-- ========== STEP 4: PAYMENT METHOD ========== -->
         <div class="step-container">
-          <div class="section-title">💵 Step 4: Select Payment Method</div>
+          <div class="section-title">Step 4: Select Payment Method</div>
 
           <div class="form-section">
             <div class="payment-options">
@@ -369,7 +369,7 @@
                   onchange="updatePaymentDetails(); validateStep4()"
                 />
                 <div class="payment-label">
-                  <strong>💵 Cash</strong>
+                  <strong><i data-icon="cash"></i> Cash</strong>
                   <small>Pay deposit now, balance at pickup</small>
                 </div>
               </label>
@@ -382,7 +382,7 @@
                   onchange="updatePaymentDetails(); validateStep4()"
                 />
                 <div class="payment-label">
-                  <strong>💸 Cash App</strong>
+                  <strong><i data-icon="mobile"></i> Cash App</strong>
                   <small>$DanaBlueMoonHaven</small>
                 </div>
               </label>
@@ -395,7 +395,7 @@
                   onchange="updatePaymentDetails(); validateStep4()"
                 />
                 <div class="payment-label">
-                  <strong>📱 Venmo</strong>
+                  <strong><i data-icon="mobile"></i> Venmo</strong>
                   <small>@BlueMoonHaven</small>
                 </div>
               </label>
@@ -408,7 +408,7 @@
                   onchange="updatePaymentDetails(); validateStep4()"
                 />
                 <div class="payment-label">
-                  <strong>🅿️ PayPal</strong>
+                  <strong><i data-icon="wallet"></i> PayPal</strong>
                   <small>@BlueMoonHaven</small>
                 </div>
               </label>
@@ -421,7 +421,7 @@
                   onchange="updatePaymentDetails(); validateStep4()"
                 />
                 <div class="payment-label">
-                  <strong>🏦 Zelle</strong>
+                  <strong><i data-icon="bank"></i> Zelle</strong>
                   <small>805-709-4686</small>
                 </div>
               </label>
@@ -442,10 +442,10 @@
         <!-- ========== SUBMIT ========== -->
         <div class="submit-container">
           <button type="submit" class="btn btn-submit" id="submitBtn" disabled>
-            ✅ Submit Order & Secure Appointment
+            Submit Order & Secure Appointment
           </button>
           <button type="reset" class="btn btn-reset" onclick="resetFormComplete()">
-            🔄 Clear Form
+            Clear Form
           </button>
         </div>
       </form>
@@ -469,10 +469,12 @@
       </dialog>
     </div>
 
+    <script src="scripts/icons.js?v=1.0.0.704971"></script>
+
     <script src="scripts/data_normalizer.js?v=1.0.0.602674"></script>
 
     <script src="scripts/cart_store.js?v=1.0.0.430801"></script>
-    <script src="cart.min.js?v=1.0.0.116954"></script>
+    <script src="cart.min.js?v=1.0.0.847336"></script>
 
     <!-- Navigation JavaScript -->
     <script>
