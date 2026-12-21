@@ -1,0 +1,4 @@
+# The map and the grammars are rebuilt by capture; the settings, saved queries and
+# query corrections are yours to commit.
+map.duckdb*
+grammars/

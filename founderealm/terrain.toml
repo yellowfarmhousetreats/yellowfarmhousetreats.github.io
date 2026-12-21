@@ -1,0 +1,85 @@
+# terrain.toml: what this repository is made of, in the terms capture works in.
+#
+# It is yours to edit. Capture reads it every time and fills the map from it. A list in
+# [scope] replaces its default, so it is written out in full; a table ([shebangs],
+# [queries]) adds to its defaults key by key.
+
+[scope]
+# Directory names never walked, wherever they appear. founderealm/ itself and .git are
+# always left out.
+exclude = [
+    ".hg", ".svn", ".founderealm", "node_modules", "target", "dist", "build", "out",
+    "vendor", ".venv", "venv", "__pycache__", ".mypy_cache", ".pytest_cache",
+    ".ruff_cache", ".tox", ".next", ".gradle", ".idea", "coverage",
+]
+# Path prefixes kept even though a directory above them is excluded, such as
+# "vendor/our_fork/". Files git ignores stay out regardless: git decides what the
+# repository is.
+include = []
+# Extensions listed but never parsed, each one with that reason in the file table.
+non_source = [
+    "png", "jpg", "jpeg", "gif", "bmp", "ico", "webp", "svg", "pdf", "zip", "gz", "tgz",
+    "zst", "woff", "woff2", "ttf", "otf", "lock", "pyc", "wasm", "so", "dylib", "dll",
+    "exe", "a", "o", "class", "jar", "mp3", "mp4", "mov", "duckdb", "db", "sqlite",
+]
+# A file bigger than this many bytes is listed with the reason and not parsed.
+max_bytes = 2097152
+
+[text]
+# Languages the map catalogues rather than copies: their files keep every node and its
+# place, but only their titles keep their words. card holds a card for each such file and
+# each section in it; the words are read from the file at question time, by the card's
+# lines or byte range, and checked against the file's sha256.
+catalog = ["markdown"]
+# The highlights capture names that mark a title.
+titles = ["text.title"]
+# term indexes each name the code defines where a catalogued file marks it as code: in a
+# block the highlights query captures with one of these names, or in a span on one line
+# whose text is this pattern's first group.
+code = ["text.literal"]
+code_span = "`([^`]+)`"
+# The shortest name term keeps, so a one-letter variable in an example is left out.
+min_term = 3
+
+[languages]
+# Read files matching a pattern with a named grammar, before the extension is consulted.
+# A pattern with no slash matches the file name; one with a slash matches the path from
+# the repository root, where * stops at a slash and ** crosses them.
+# "*.tpl" = "html"
+# "deploy/**/*.conf" = "nginx"
+# husky's hooks are shell lines with no shebang; prettier's settings are JSON and its
+# ignore list is written as git writes one.
+".husky/*" = "bash"
+".prettierrc" = "json"
+".prettierignore" = "gitignore"
+
+[extensions]
+# An extension and the grammar that reads it, or "skip" to list the files unparsed. Plain
+# text has no grammar of its own (detection guesses one), so it is listed and read at
+# question time with read_text instead.
+txt = "skip"
+# "pegjs" = "javascript"
+
+[queries]
+# Capture runs each grammar's own tags.scm, locals.scm and highlights.scm over every file
+# it parses, into the capture table. Some grammars' queries are written to run with
+# another grammar's, declared in their own tree-sitter.json, which the language pack
+# does not carry: tree-sitter-typescript's add only TypeScript's shapes to JavaScript's.
+# List such pairings as grammar = [grammars whose queries run with it]. An "; inherits:"
+# line inside a query file is followed without being listed. A pattern the grammar
+# cannot match is left out, and grammar says so; the correction is a query file at
+# founderealm/queries/<language>/<kind>.scm, composed after the grammar's own.
+typescript = ["javascript"]
+tsx = ["javascript"]
+
+[shebangs]
+# A file with no extension and no pattern above is read by its first line:
+# #!/usr/bin/env python3 is run by python3, which is read with the grammar named here.
+sh = "bash"
+bash = "bash"
+zsh = "bash"
+python = "python"
+python3 = "python"
+node = "javascript"
+ruby = "ruby"
+perl = "perl"
