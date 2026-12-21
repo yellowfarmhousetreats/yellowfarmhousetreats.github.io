@@ -140,7 +140,7 @@ function createCard(product, isTop) {
         <h2 class="card-name">${product.name}</h2>
         <span class="card-category">${product.category}</span>
         <p class="card-description">${product.dietaryNotes || ""}</p>
-        <div class="card-price"><span class="from">from</span> $12.00</div>
+        <div class="card-price"><span class="from">from</span> ${formatMoney(boxFromPrice(products.filter((p) => !p.isBuildBox)))}</div>
         <div class="card-badges">
           <span class="badge ship">📦 Shippable</span>
           <span class="badge custom">✨ Custom</span>

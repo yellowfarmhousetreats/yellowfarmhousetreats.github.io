@@ -294,4 +294,10 @@ function summarizeBox(slots) {
   return [...counts].map(([name, n]) => (n > 1 ? `${n}x ${name}` : name)).join(", ");
 }
 
+/** The least any box can cost, from these products: the cheapest tier's `from` price. */
+function boxFromPrice(products) {
+  return Math.min(...boxTiers(products).map((t) => t.from));
+}
+
 globalThis.openBoxBuilder = openBoxBuilder;
+globalThis.boxFromPrice = boxFromPrice;
