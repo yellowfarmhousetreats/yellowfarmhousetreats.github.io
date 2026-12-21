@@ -2960,3 +2960,89 @@ button.matcher-link {
   display: inline-flex;
   color: var(--warm-brown);
 }
+/* ========== LESS SCROLLING: the shop comes first, the picture menus sit in rows ========== */
+/* Photos in the menus and the product cards are 4:3, not square */
+.tile-image-wrapper,
+.visual-nav-tile.standard .tile-image-wrapper,
+.product-card-mobile .product-image {
+  aspect-ratio: 4 / 3;
+}
+
+.tile-label {
+  padding: 0.6rem 0.75rem;
+}
+
+.tile-label h3 {
+  margin-bottom: 0.15rem;
+}
+
+@media (max-width: 767px) {
+  /* The cookie tiers and the other categories each in one row that swipes sideways */
+  .visual-nav-tiles,
+  .visual-nav-tiles-small {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .visual-nav-tiles::-webkit-scrollbar,
+  .visual-nav-tiles-small::-webkit-scrollbar {
+    display: none;
+  }
+
+  .visual-nav-tiles > .visual-nav-tile {
+    flex: 0 0 44%;
+    scroll-snap-align: start;
+  }
+
+  .visual-nav-tiles-small > .visual-nav-tile {
+    flex: 0 0 31%;
+    scroll-snap-align: start;
+  }
+
+  .visual-nav-featured {
+    padding: 0.75rem;
+  }
+
+  .visual-nav-tile .tile-label h3,
+  .visual-nav-tile.standard .tile-label h3 {
+    font-size: 0.95rem;
+  }
+
+  .tile-label {
+    padding: 0.45rem 0.5rem;
+  }
+
+  .products-grid-mobile {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  /* Search takes the room; the sort menu only what it needs */
+  .shop-tools select {
+    flex: 0 0 auto;
+    max-width: 42%;
+  }
+}
+@media (min-width: 768px) {
+  /* The other categories in one row on a wider screen */
+  .visual-nav-tiles-small {
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .visual-nav-tile.standard .tile-label h3 {
+    font-size: 0.95rem;
+  }
+}
+
+@media (min-width: 1180px) {
+  /* Five products across on a wide screen */
+  .products-grid-mobile {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+  }
+}
