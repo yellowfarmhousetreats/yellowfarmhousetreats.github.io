@@ -31,7 +31,7 @@ Cart page reveals sections step-by-step as user completes information:
 - Radio buttons: Pickup vs Ship to Me
 - **Pickup path:**
   - Date picker (2-14 days from today)
-  - Time window dropdown: 11 AM-1 PM, 1-3 PM, 3-5 PM, 5-7 PM, 7-8 PM (operating hours: 11 AM - 8 PM daily)
+  - Time window dropdown: 10 AM-12 PM, 12-2 PM, 2-4 PM, 4-6 PM, 6-8 PM (operating hours: mid-morning (10 AM) - 8 PM daily)
   - Continue button appears when both date + time selected
 - **Shipping path:**
   - Full address form (address, city, state, ZIP)
@@ -380,7 +380,7 @@ Based on ZIP code prefix:
 ## Support & Contact
 - Email: yellowfarmhousetreats@gmail.com
 - Instagram: @YellowFarmhouseTreats
-- Operating Hours: 11 AM - 8 PM Daily
+- Operating Hours: daily, mid-morning (10 AM) - 8 PM
 - Payment Methods: Cash, Cash App, Venmo, PayPal, Zelle
 
 ---

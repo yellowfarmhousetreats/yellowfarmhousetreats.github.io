@@ -23,7 +23,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="styles.min.css?v=1.0.0.775273" />
+    <link rel="stylesheet" href="styles.min.css?v=1.0.0.754050" />
   </head>
   <body>
     <div class="container">
@@ -35,17 +35,11 @@
             <span class="phone-text">Call</span>
           </a>
           <div class="brand-wrapper">
-            <a
-              href="#top"
-              class="brand-logo-link"
-              onclick="scrollToTop(event)"
-              aria-hidden="true"
-              tabindex="-1"
-            >
+            <a href="index.html" class="brand-logo-link" aria-hidden="true" tabindex="-1">
               <img class="brand-logo" src="images/logo-240.jpg" width="96" height="96" alt="" />
             </a>
             <div class="brand-text">
-              <a href="#top" class="brand-name" onclick="scrollToTop(event)">
+              <a href="index.html" class="brand-name" aria-label="Yellow Farmhouse Treats, home">
                 Yellow Farmhouse Treats
               </a>
               <img
@@ -66,6 +60,7 @@
 
       <div class="contact-info">
         <p><strong>22659 Farmway Road, Caldwell, ID</strong> | <strong>(805) 709-4686</strong></p>
+        <p>Open daily, mid-morning to 8 PM.</p>
         <p>Please allow up to 48 hours for items to be prepared.</p>
       </div>
 
@@ -202,11 +197,11 @@
                   <label for="pickupTime">Pickup Time Window *</label>
                   <select id="pickupTime" name="pickup_time" required onchange="validateStep2()">
                     <option value="">Select a time window</option>
-                    <option value="11:00 AM - 1:00 PM">11:00 AM - 1:00 PM</option>
-                    <option value="1:00 PM - 3:00 PM">1:00 PM - 3:00 PM</option>
-                    <option value="3:00 PM - 5:00 PM">3:00 PM - 5:00 PM</option>
-                    <option value="5:00 PM - 7:00 PM">5:00 PM - 7:00 PM</option>
-                    <option value="7:00 PM - 8:00 PM">7:00 PM - 8:00 PM</option>
+                    <option value="10:00 AM - 12:00 PM">10:00 AM - 12:00 PM</option>
+                    <option value="12:00 PM - 2:00 PM">12:00 PM - 2:00 PM</option>
+                    <option value="2:00 PM - 4:00 PM">2:00 PM - 4:00 PM</option>
+                    <option value="4:00 PM - 6:00 PM">4:00 PM - 6:00 PM</option>
+                    <option value="6:00 PM - 8:00 PM">6:00 PM - 8:00 PM</option>
                   </select>
                 </div>
               </div>
@@ -486,7 +481,7 @@
     <script src="scripts/data_normalizer.js?v=1.0.0.602674"></script>
 
     <script src="scripts/cart_store.js?v=1.0.0.430801"></script>
-    <script src="cart.min.js?v=1.0.0.775273"></script>
+    <script src="cart.min.js?v=1.0.0.754050"></script>
 
     <!-- Navigation JavaScript -->
     <script>
@@ -549,12 +544,6 @@
           "submitBtn",
           Boolean(document.querySelector('input[name="payment_method"]:checked'))
         );
-      }
-
-      // Scroll to top smoothly
-      function scrollToTop(event) {
-        event.preventDefault();
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       // The cart in hand, else the saved one (scripts/cart_store.js)
